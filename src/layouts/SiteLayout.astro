@@ -1,0 +1,55 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import { profile } from "../data/profile";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${profile.name} | Machine Learning`,
+  description =
+    "Siddat Nesar's work in machine learning, remote sensing, and sensor systems.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <script is:inline>
+      try {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        // The page still works if browser storage is unavailable.
+      }
+    </script>
+  </head>
+
+  <body class="min-h-screen bg-page text-ink">
+    <Header />
+
+    <main
+      id="main-content"
+      class="mx-auto max-w-5xl px-6 py-16 sm:py-24"
+    >
+      <slot />
+    </main>
+
+    <footer class="mx-auto max-w-5xl px-6 pb-8">
+      <div class="border-t border-line pt-6 text-sm text-muted">
+        © {new Date().getFullYear()} {profile.name}
+      </div>
+    </footer>
+  </body>
+</html>

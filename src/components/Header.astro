@@ -1,0 +1,87 @@
+---
+import { profile } from "../data/profile";
+---
+
+<header
+  class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-6"
+>
+  <a
+    href="/"
+    aria-label={`${profile.name} home`}
+    class="flex items-center gap-3 font-semibold"
+  >
+    <span
+      class="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-sm font-bold text-page"
+    >
+      SN
+    </span>
+
+    <span class="hidden sm:inline">{profile.name}</span>
+  </a>
+
+  <div class="flex items-center gap-4 sm:gap-6">
+    <nav
+      aria-label="Main navigation"
+      class="flex items-center gap-4 text-sm sm:gap-6"
+    >
+      <a
+        href={profile.github}
+        class="hidden text-muted hover:text-ink sm:inline"
+      >
+        GitHub
+      </a>
+
+      <a
+        href={`mailto:${profile.email}`}
+        class="text-muted hover:text-ink"
+      >
+        Contact
+      </a>
+    </nav>
+
+    <button
+      id="theme-toggle"
+      type="button"
+      aria-label="Switch to light mode"
+      class="rounded-full border border-line bg-panel px-4 py-2 text-sm font-medium text-ink"
+    >
+      Light mode
+    </button>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const themeButton =
+    document.querySelector<HTMLButtonElement>("#theme-toggle");
+
+  function updateThemeButton() {
+    const isDark = root.dataset.theme === "dark";
+
+    if (themeButton) {
+      themeButton.textContent = isDark ? "Light mode" : "Dark mode";
+
+      themeButton.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode",
+      );
+    }
+  }
+
+  updateThemeButton();
+
+  themeButton?.addEventListener("click", () => {
+    const nextTheme =
+      root.dataset.theme === "dark" ? "light" : "dark";
+
+    root.dataset.theme = nextTheme;
+
+    try {
+      localStorage.setItem("portfolio-theme", nextTheme);
+    } catch {
+      // Theme switching works even without browser storage.
+    }
+
+    updateThemeButton();
+  });
+</script>
