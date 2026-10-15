@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Default theme */
+:root {
+  color-scheme: dark;
+
+  --page: #081216;
+  --panel: #102126;
+  --ink: #edf4f0;
+  --muted: #a3b4ae;
+  --accent: #a8f06c;
+  --line: #294039;
+}
+
+/* Light theme */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --page: #f5f6f1;
+  --panel: #ffffff;
+  --ink: #17251e;
+  --muted: #52665b;
+  --accent: #32661e;
+  --line: #ccd6cd;
+}
+
+/* Make our colors available as Tailwind utilities */
+@theme inline {
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+/* Visible focus for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}

@@ -1,10 +1,12 @@
 ---
+import "../styles/global.css";
+
 const name = "Siddat Nesar";
 const role = "Machine Learning Engineer & Researcher";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,24 +15,125 @@ const role = "Machine Learning Engineer & Researcher";
       content="Siddat Nesar's work in machine learning, remote sensing, and sensor systems."
     />
     <title>{name} | Machine Learning</title>
+
+    <!-- Restore the saved theme before the page appears -->
+    <script is:inline>
+      try {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        // The page still works if browser storage is unavailable.
+      }
+    </script>
   </head>
 
-  <body>
-    <main>
-      <h1>{name}</h1>
+  <body class="min-h-screen bg-page text-ink">
+    <header
+      class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-6"
+    >
+      <a
+        href="/"
+        aria-label="Siddat Nesar home"
+        class="flex items-center gap-3 font-semibold"
+      >
+        <span
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-sm font-bold text-page"
+        >
+          SN
+        </span>
 
-      <p>{role}</p>
+        <span class="hidden sm:inline">{name}</span>
+      </a>
 
-      <p>
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Switch to light mode"
+        class="rounded-full border border-line bg-panel px-4 py-2 text-sm font-medium text-ink"
+      >
+        Light mode
+      </button>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-6 py-16 sm:py-24">
+      <p
+        class="mb-6 font-mono text-xs uppercase tracking-widest text-accent"
+      >
+        Machine learning · remote sensing · sensor data
+      </p>
+
+      <h1
+        class="text-5xl leading-tight font-semibold tracking-tight sm:text-7xl"
+      >
+        {name}
+      </h1>
+
+      <p class="mt-5 max-w-2xl text-xl text-ink sm:text-2xl">
+        {role}
+      </p>
+
+      <p class="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
         I’m a PhD candidate in Electrical Engineering at Montana State
         University. My work applies machine learning to hyperspectral imagery,
         satellite observations, and sensor data.
       </p>
 
-      <nav aria-label="Professional links">
-        <a href="https://github.com/md-sid">GitHub</a>
-        <a href="mailto:siddatnesar@montana.edu">Email me</a>
+      <nav
+        aria-label="Professional links"
+        class="mt-9 flex flex-wrap gap-3"
+      >
+        <a
+          href="mailto:siddatnesar@montana.edu"
+          class="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-page hover:opacity-90"
+        >
+          Get in touch
+        </a>
+
+        <a
+          href="https://github.com/md-sid"
+          class="inline-flex items-center justify-center rounded-full border border-line bg-panel px-6 py-3 text-sm font-semibold text-ink hover:border-accent"
+        >
+          Explore GitHub
+        </a>
       </nav>
     </main>
+
+    <script>
+      const root = document.documentElement;
+      const themeButton =
+        document.querySelector<HTMLButtonElement>("#theme-toggle");
+
+      function updateThemeButton() {
+        const isDark = root.dataset.theme === "dark";
+
+        if (themeButton) {
+          themeButton.textContent = isDark ? "Light mode" : "Dark mode";
+          themeButton.setAttribute(
+            "aria-label",
+            isDark ? "Switch to light mode" : "Switch to dark mode",
+          );
+        }
+      }
+
+      updateThemeButton();
+
+      themeButton?.addEventListener("click", () => {
+        const nextTheme =
+          root.dataset.theme === "dark" ? "light" : "dark";
+
+        root.dataset.theme = nextTheme;
+
+        try {
+          localStorage.setItem("portfolio-theme", nextTheme);
+        } catch {
+          // Theme switching works even without browser storage.
+        }
+
+        updateThemeButton();
+      });
+    </script>
   </body>
 </html>
