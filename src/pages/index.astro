@@ -3,52 +3,73 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import { profile } from "../data/profile";
 import { projects } from "../data/projects";
+import { Image } from "astro:assets";
+import portrait from "../assets/images/portrait.jpg";
 ---
 
 <SiteLayout>
-  <section aria-labelledby="hero-heading">
-    <p
-      class="mb-6 font-mono text-xs uppercase tracking-widest text-accent"
-    >
-      Machine learning · remote sensing · sensor data
-    </p>
+  <section
+    aria-labelledby="hero-heading"
+    class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-center lg:gap-12"
+  >
+    <div>
+      <p class="mb-6 font-mono text-xs uppercase tracking-widest text-accent">
+        Machine learning · remote sensing · sensor data
+      </p>
 
-    <h1
-      id="hero-heading"
-      class="text-5xl leading-tight font-semibold tracking-tight sm:text-7xl"
-    >
-      {profile.name}
-    </h1>
-
-    <p class="mt-5 max-w-2xl text-xl text-ink sm:text-2xl">
-      {profile.role}
-    </p>
-
-    <p class="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
-      I’m a PhD candidate in Electrical Engineering at Montana State
-      University. My research uses machine learning to study crop health
-      and soil properties through hyperspectral imagery and satellite
-      observations.
-    </p>
-
-    <nav
-      aria-label="Professional links"
-      class="mt-9 flex flex-wrap gap-3"
-    >
-      <a
-        href={`mailto:${profile.email}`}
-        class="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-page hover:opacity-90"
+      <h1
+        id="hero-heading"
+        class="text-5xl leading-tight font-semibold tracking-tight sm:text-7xl"
       >
-        Get in touch
-      </a>
+        {profile.name}
+      </h1>
 
-      <a
-        href={profile.github}
-        class="inline-flex items-center justify-center rounded-full border border-line bg-panel px-6 py-3 text-sm font-semibold text-ink hover:border-accent"
+      <p class="mt-5 max-w-2xl text-xl text-ink sm:text-2xl">
+        {profile.role}
+      </p>
+
+      <p class="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
+        I’m a PhD candidate in Electrical Engineering at Montana State
+        University. My research uses machine learning to study crop health
+        and soil properties through hyperspectral imagery and satellite
+        observations.
+      </p>
+
+      <nav
+        aria-label="Professional links"
+        class="mt-9 flex flex-wrap gap-3"
       >
-        Explore GitHub
-      </a>
-    </nav>
+        <a
+          href={`mailto:${profile.email}`}
+          class="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-page hover:opacity-90"
+        >
+          Get in touch
+        </a>
+
+        <a
+          href={profile.github}
+          class="inline-flex items-center justify-center rounded-full border border-line bg-panel px-6 py-3 text-sm font-semibold text-ink hover:border-accent"
+        >
+          Explore GitHub
+        </a>
+      </nav>
+    </div>
+
+    <div
+      class="aspect-[4/5] w-full max-w-64 overflow-hidden rounded-3xl border border-line bg-panel"
+    >
+      <Image
+        src={portrait}
+        alt={`Portrait of ${profile.name}`}
+        width={640}
+        widths={[320, 640]}
+        sizes="256px"
+        format="webp"
+        quality={85}
+        loading="eager"
+        class="h-full w-full object-cover object-center"
+      />
+    </div>
   </section>
 
   <section
