@@ -1,0 +1,67 @@
+---
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article
+  aria-labelledby={`${project.id}-title`}
+  class="rounded-3xl border border-line bg-panel p-6 sm:p-8"
+>
+  <div
+    class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs"
+  >
+    <span class="text-accent">
+      {project.category}
+    </span>
+
+    <span class="text-muted">
+      {project.year}
+    </span>
+  </div>
+
+  <h3
+    id={`${project.id}-title`}
+    class="mt-5 max-w-3xl text-2xl leading-snug font-semibold tracking-tight sm:text-3xl"
+  >
+    {project.title}
+  </h3>
+
+  <p class="mt-4 max-w-3xl leading-8 text-muted">
+    {project.description}
+  </p>
+
+  <ul
+    aria-label="Project topics"
+    class="mt-6 flex flex-wrap gap-2"
+  >
+    {
+      project.tags.map((tag) => (
+        <li class="rounded-full border border-line bg-page px-3 py-1.5 text-xs text-muted">
+          {tag}
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+    {
+      project.links.map((link) => (
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${link.label}: ${project.title} (opens in a new tab)`}
+          class="inline-flex items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline"
+        >
+          {link.label}
+          <span aria-hidden="true">↗</span>
+        </a>
+      ))
+    }
+  </div>
+</article>
