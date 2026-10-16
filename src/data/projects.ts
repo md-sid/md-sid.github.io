@@ -3,6 +3,7 @@ import pvyDrone from "../assets/images/pvy-drone.png";
 
 export interface Project {
   id: string;
+  pageUrl?: string;
   title: string;
   category: string;
   year: number;
@@ -33,6 +34,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "pvy-detection",
+    pageUrl: "/projects/pvy-detection/",
     title: "Potato Virus Y detection from UAV hyperspectral imagery",
     category: "Published research",
     year: 2025,
