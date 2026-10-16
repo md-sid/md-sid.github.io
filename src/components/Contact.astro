@@ -1,0 +1,57 @@
+---
+import { profile } from "../data/profile";
+---
+
+<section
+  id="contact"
+  aria-labelledby="contact-heading"
+  class="mt-16 border-t border-line pt-10 sm:mt-24 sm:pt-12"
+>
+  <div class="rounded-3xl border border-line bg-panel p-6 sm:p-10">
+    <p class="font-mono text-xs uppercase tracking-widest text-accent">
+      Contact
+    </p>
+
+    <h2
+      id="contact-heading"
+      class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
+    >
+      Get in touch.
+    </h2>
+
+    <p class="mt-4 max-w-2xl leading-8 text-muted">
+      For questions about my research, projects, or professional
+      opportunities, email me.
+    </p>
+
+    <a
+      href={`mailto:${profile.email}`}
+      class="mt-5 inline-block max-w-full break-words text-lg font-medium text-accent underline-offset-4 hover:underline"
+    >
+      {profile.email}
+    </a>
+
+    <nav
+      aria-label="Contact links"
+      class="mt-8 flex flex-wrap gap-3"
+    >
+      <a
+        href={`mailto:${profile.email}`}
+        class="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-page hover:opacity-90"
+      >
+        Email me
+      </a>
+
+      <a
+        href={profile.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit my GitHub profile (opens in a new tab)"
+        class="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-page px-6 py-3 text-sm font-semibold text-ink hover:border-accent"
+      >
+        GitHub
+        <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </div>
+</section>
