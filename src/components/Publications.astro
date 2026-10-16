@@ -19,7 +19,8 @@ import { publications } from "../data/publications";
   </h2>
 
   <p class="mt-4 max-w-2xl leading-8 text-muted">
-    Peer-reviewed work in machine learning and remote sensing.
+    Selected publications in machine learning, remote sensing, and
+    recommender systems.
   </p>
 
   <ul class="mt-8 space-y-4">
@@ -31,7 +32,7 @@ import { publications } from "../data/publications";
         >
           <div class="flex flex-wrap items-center justify-between gap-3">
             <p class="text-sm font-medium text-accent">
-              Journal article
+              {publication.kind}
             </p>
 
             <p class="font-mono text-xs text-muted">
@@ -51,7 +52,7 @@ import { publications } from "../data/publications";
           </p>
 
           <p class="mt-2 text-sm leading-7 text-muted">
-            <cite class="not-italic">{publication.venue}</cite>
+            {publication.summary}
           </p>
 
           <a
