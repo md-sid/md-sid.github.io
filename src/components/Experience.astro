@@ -1,0 +1,54 @@
+---
+import { experience } from "../data/experience";
+---
+
+<section
+  id="experience"
+  aria-labelledby="experience-heading"
+  class="mt-16 border-t border-line pt-10 sm:mt-24 sm:pt-12"
+>
+  <p class="font-mono text-xs uppercase tracking-widest text-accent">
+    Selected experience
+  </p>
+
+  <h2
+    id="experience-heading"
+    class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
+  >
+    Research, engineering, and teaching.
+  </h2>
+
+  <ol class="mt-8 divide-y divide-line">
+    {experience.map((item) => (
+      <li class="py-8 first:pt-0 last:pb-0">
+        <article
+          aria-labelledby={`${item.id}-title`}
+          class="grid gap-4 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8"
+        >
+          <p class="text-sm leading-7 text-muted">
+            {item.period}
+          </p>
+
+          <div>
+            <h3
+              id={`${item.id}-title`}
+              class="text-xl leading-snug font-semibold tracking-tight sm:text-2xl"
+            >
+              {item.role}
+            </h3>
+
+            <p class="mt-2 font-medium text-accent">
+              {item.organization}
+            </p>
+
+            <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-muted">
+              {item.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      </li>
+    ))}
+  </ol>
+</section>
