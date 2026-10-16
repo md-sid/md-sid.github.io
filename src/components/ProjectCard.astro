@@ -113,6 +113,17 @@ const { project } = Astro.props;
       </ul>
 
       <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+        
+        {project.pageUrl && (
+            <a
+                href={project.pageUrl}
+                aria-label={`View project: ${project.title}`}
+                class="inline-flex items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline"
+            >
+                View project
+                <span aria-hidden="true">→</span>
+            </a>
+        )}
         {
           project.links.map((link) => (
             <a

@@ -1,0 +1,157 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { projects } from "../../data/projects";
+import { profile } from "../../data/profile";
+
+const project = projects.find((item) => item.id === "pvy-detection");
+
+if (!project) {
+  throw new Error("The PVY project is missing from projects.ts.");
+}
+
+const metrics = [
+  { label: "Infected-pixel recall", value: "83.1%" },
+  { label: "Infected-pixel precision", value: "23.4%" },
+];
+---
+
+<SiteLayout
+  title={`PVY Detection | ${profile.name}`}
+  description={project.description}
+>
+  <article class="mx-auto max-w-3xl">
+    <a
+      href="/#work"
+      class="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-ink"
+    >
+      <span aria-hidden="true">←</span>
+      Back to selected work
+    </a>
+
+    <header class="mt-10">
+      <p class="font-mono text-xs uppercase tracking-widest text-accent">
+        {project.category} · {project.year}
+      </p>
+
+      <h1
+        class="mt-5 text-4xl leading-tight font-semibold tracking-tight sm:text-5xl"
+      >
+        {project.title}
+      </h1>
+
+      <p class="mt-6 text-lg leading-8 text-muted">
+        {project.description}
+      </p>
+
+      <ul aria-label="Project topics" class="mt-6 flex flex-wrap gap-2">
+        {project.tags.map((tag) => (
+          <li
+            class="rounded-full border border-line bg-panel px-3 py-1.5 text-xs text-muted"
+          >
+            {tag}
+          </li>
+        ))}
+      </ul>
+    </header>
+
+    <section
+      aria-labelledby="approach-heading"
+      class="mt-12 border-t border-line pt-10"
+    >
+      <h2
+        id="approach-heading"
+        class="text-2xl font-semibold tracking-tight"
+      >
+        Research approach
+      </h2>
+
+      <ol class="mt-5 list-decimal space-y-3 pl-6 leading-8 text-muted">
+        <li>
+          Acquire visible–near-infrared hyperspectral imagery from a UAV.
+        </li>
+        <li>
+          Assign pixel labels using ELISA infection results.
+        </li>
+        <li>
+          Compare conventional machine learning classifiers with neural
+          networks.
+        </li>
+      </ol>
+    </section>
+
+    <section
+      aria-labelledby="results-heading"
+      class="mt-12 border-t border-line pt-10"
+    >
+      <h2
+        id="results-heading"
+        class="text-2xl font-semibold tracking-tight"
+      >
+        Results and interpretation
+      </h2>
+
+      <p class="mt-5 leading-8 text-muted">
+        The CNN achieved the following results on the normalized
+        susceptible-only test set.
+      </p>
+
+      <dl class="mt-6 grid gap-4 sm:grid-cols-2">
+        {metrics.map((metric) => (
+          <div class="rounded-2xl border border-line bg-panel p-6">
+            <dt class="text-sm text-muted">{metric.label}</dt>
+            <dd class="mt-3 text-4xl font-semibold tracking-tight text-accent">
+              {metric.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <p class="mt-6 leading-8 text-muted">
+        High recall was accompanied by low precision, indicating substantial
+        false positives. These are pixel-level classification metrics,
+        rather than plant-level accuracy.
+      </p>
+
+      <aside class="mt-6 rounded-2xl border border-line bg-panel p-6">
+        <h3 class="font-semibold">Why report both metrics?</h3>
+        <p class="mt-3 leading-8 text-muted">
+          Recall measures how many infected pixels were detected.
+          Precision measures how many pixels predicted as infected were
+          actually infected. Together, they show the detection tradeoff.
+        </p>
+      </aside>
+    </section>
+
+    <section
+      aria-labelledby="sources-heading"
+      class="mt-12 border-t border-line pt-10"
+    >
+      <h2
+        id="sources-heading"
+        class="text-2xl font-semibold tracking-tight"
+      >
+        Publication and code
+      </h2>
+
+      <p class="mt-5 leading-8 text-muted">
+        Nesar, S. B., Nugent, P. W., Zidack, N. K., and Whitaker, B. M.
+        (2025). <cite>Remote Sensing</cite>, 17(10), 1735.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        {project.links.map((link) => (
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${link.label} (opens in a new tab)`}
+            class="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-5 py-3 text-sm font-semibold text-accent hover:border-accent"
+          >
+            {link.label}
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </article>
+</SiteLayout>
