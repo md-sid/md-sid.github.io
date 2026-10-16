@@ -1,14 +1,22 @@
 ---
 import { profile } from "../data/profile";
+
+const navigation = [
+  { label: "Work", href: "/#work" },
+  { label: "Publications", href: "/#publications" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Contact", href: "/#contact" },
+  { label: "GitHub", href: profile.github },
+];
 ---
 
 <header
-  class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-6"
+  class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-6"
 >
   <a
     href="/"
     aria-label={`${profile.name} home`}
-    class="flex items-center gap-3 font-semibold"
+    class="flex shrink-0 items-center gap-3 font-semibold"
   >
     <span
       class="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-sm font-bold text-page"
@@ -19,38 +27,45 @@ import { profile } from "../data/profile";
     <span class="hidden sm:inline">{profile.name}</span>
   </a>
 
-  <div class="flex items-center gap-4 sm:gap-6">
+  <div class="flex items-center gap-3 sm:gap-5">
     <nav
       aria-label="Main navigation"
-      class="flex items-center gap-4 text-sm sm:gap-6"
+      class="hidden items-center gap-5 text-sm lg:flex"
     >
-      <a
-        href="/#work"
-        class="text-muted hover:text-ink"
-      >
-        Work
-      </a>
-
-      <a
-        href={profile.github}
-        class="hidden text-muted hover:text-ink sm:inline"
-      >
-        GitHub
-      </a>
-
-      <a 
-        href="/#contact" 
-        class="text-muted hover:text-ink"
-      >
-        Contact
-      </a>
+      {navigation.map((link) => (
+        <a href={link.href} class="text-muted hover:text-ink">
+          {link.label}
+        </a>
+      ))}
     </nav>
+
+    <details id="mobile-menu" class="relative lg:hidden">
+      <summary
+        class="inline-flex min-h-11 cursor-pointer list-none items-center rounded-full border border-line bg-panel px-4 py-2 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden"
+      >
+        Menu
+      </summary>
+
+      <nav
+        aria-label="Mobile navigation"
+        class="absolute right-0 top-full z-50 mt-3 w-56 max-w-[calc(100vw-3rem)] rounded-2xl border border-line bg-panel p-2 shadow-xl"
+      >
+        {navigation.map((link) => (
+          <a
+            href={link.href}
+            class="block rounded-xl px-4 py-3 text-sm text-ink hover:bg-page"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    </details>
 
     <button
       id="theme-toggle"
       type="button"
       aria-label="Switch to light mode"
-      class="rounded-full border border-line bg-panel px-4 py-2 text-sm font-medium text-ink"
+      class="min-h-11 shrink-0 rounded-full border border-line bg-panel px-4 py-2 text-sm font-medium text-ink"
     >
       Light mode
     </button>
@@ -59,11 +74,15 @@ import { profile } from "../data/profile";
 
 <script>
   const root = document.documentElement;
+
   const themeButton =
     document.querySelector<HTMLButtonElement>("#theme-toggle");
 
+  const mobileMenu =
+    document.querySelector<HTMLDetailsElement>("#mobile-menu");
+
   function updateThemeButton() {
-    const isDark = root.dataset.theme === "dark";
+    const isDark = root.dataset.theme !== "light";
 
     if (themeButton) {
       themeButton.textContent = isDark ? "Light mode" : "Dark mode";
@@ -79,16 +98,42 @@ import { profile } from "../data/profile";
 
   themeButton?.addEventListener("click", () => {
     const nextTheme =
-      root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme === "light" ? "dark" : "light";
 
     root.dataset.theme = nextTheme;
 
     try {
       localStorage.setItem("portfolio-theme", nextTheme);
     } catch {
-      // Theme switching works even without browser storage.
+      // Theme switching also works without browser storage.
     }
 
     updateThemeButton();
+  });
+
+  mobileMenu?.addEventListener("click", (event) => {
+    if (
+      event.target instanceof Element &&
+      event.target.closest("a")
+    ) {
+      mobileMenu.open = false;
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (
+      mobileMenu?.open &&
+      event.target instanceof Node &&
+      !mobileMenu.contains(event.target)
+    ) {
+      mobileMenu.open = false;
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mobileMenu?.open) {
+      mobileMenu.open = false;
+      mobileMenu.querySelector("summary")?.focus();
+    }
   });
 </script>
