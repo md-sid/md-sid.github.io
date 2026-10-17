@@ -34,24 +34,44 @@ const { project } = Astro.props;
                 quality={80}
                 loading="lazy"
                 decoding="async"
-                class="h-full w-full scale-[1.08] object-cover"
+                class:list={[
+                  "h-full w-full object-cover",
+                  { "scale-[1.08]": project.id === "pvy-detection" },
+                ]}
                 />
             </div>
 
             <figcaption class="mt-3 text-xs leading-6 text-muted">
+            {
+                project.image.sourceUrl ? (
                 <a
-                href={project.image.sourceUrl}
-                class="underline underline-offset-4 hover:text-ink"
+                    href={project.image.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-ink hover:underline"
                 >
-                {project.image.credit}
+                    {project.image.credit}
                 </a>
-                {" "}
-                <a
-                href={project.image.licenseUrl}
-                class="underline underline-offset-4 hover:text-ink"
-                >
-                {project.image.licenseLabel}
-                </a>
+                ) : (
+                <span>{project.image.credit}</span>
+                )
+            }
+
+            {
+                project.image.licenseLabel && project.image.licenseUrl && (
+                <>
+                    {" · "}
+                    <a
+                    href={project.image.licenseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-ink hover:underline"
+                    >
+                    {project.image.licenseLabel}
+                    </a>
+                </>
+                )
+            }
             </figcaption>
         </figure>
       )

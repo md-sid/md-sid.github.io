@@ -1,5 +1,7 @@
 import type { ImageMetadata } from "astro";
 import pvyDrone from "../assets/images/pvy-drone.png";
+import nextivityAudio from "../assets/images/nextivity-edge-audio.png";
+import sensorlogicRadar from "../assets/images/sensorlogic-radar.png";
 
 export interface Project {
   id: string;
@@ -13,9 +15,9 @@ export interface Project {
     src: ImageMetadata;
     alt: string;
     credit: string;
-    sourceUrl: string;
-    licenseLabel: string;
-    licenseUrl: string;
+    sourceUrl?: string;
+    licenseLabel?: string;
+    licenseUrl?: string;
   };
 
   details?: {
@@ -110,5 +112,86 @@ export const projects: Project[] = [
         href: "https://doi.org/10.1109/IETC69527.2026.11568639",
       },
     ],
+  },
+
+  {
+    id: "nextivity-embedded-audio",
+    title: "Acoustic event detection with embedded machine learning",
+    category: "Industry experience · Nextivity",
+    year: 2025,
+    description:
+      "Developed a real-time acoustic event detection system during my Machine Learning Software Internship at Nextivity.",
+    image: {
+      src: nextivityAudio,
+      alt:
+        "Concept illustration of sound waves reaching a microphone and an embedded processor.",
+      credit:
+        "Concept illustration of on-device audio processing.",
+    },
+    details: [
+      {
+        label: "Role",
+        text:
+          "Machine Learning Software Intern · July–December 2025.",
+      },
+      {
+        label: "My contribution",
+        text:
+          "Implemented on-device audio feature extraction and TensorFlow Lite inference on a Silicon Labs microcontroller for gunshot detection.",
+      },
+      {
+        label: "Engineering focus",
+        text:
+          "Real-time acoustic event detection using TinyML on resource-constrained hardware.",
+      },
+    ],
+    tags: [
+      "Embedded ML",
+      "TinyML",
+      "Audio processing",
+      "TensorFlow Lite",
+      "Microcontrollers",
+    ],
+    links: [],
+  },
+  {
+    id: "sensorlogic-radar-posture",
+    title: "Human posture recognition with mmWave radar",
+    category: "Industry experience · SensorLogic",
+    year: 2021,
+    description:
+      "Developed a real-time radar-based posture detection system for eldercare applications at SensorLogic.",
+    image: {
+      src: sensorlogicRadar,
+      alt:
+        "Concept illustration of a radar sensor observing an abstract human silhouette.",
+      credit:
+        "Concept illustration of radar-based posture sensing.",
+    },
+    details: [
+      {
+        label: "Role",
+        text:
+          "Software Designer and Test Engineer · June–August 2021.",
+      },
+      {
+        label: "My contribution",
+        text:
+          "Constructed and assembled a posture detection system that combined mmWave radar sensing with machine learning.",
+      },
+      {
+        label: "Engineering focus",
+        text:
+          "Integrated sensing, classification, and system testing for real-time posture recognition.",
+      },
+    ],
+    tags: [
+      "mmWave radar",
+      "Machine learning",
+      "Posture recognition",
+      "Sensor systems",
+      "System testing",
+    ],
+    links: [],
   },
 ];
