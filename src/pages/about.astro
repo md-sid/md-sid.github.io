@@ -1,0 +1,92 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { profile } from "../data/profile";
+
+const background = [
+  {
+    title: "Research",
+    text: "My research brings together machine learning, signal processing, and sensing. My work includes UAV hyperspectral imagery for crop health, satellite observations for soil-property estimation, and contactless respiration monitoring.",
+  },
+  {
+    title: "Language models and recommendation",
+    text: "I coauthored a review examining the role of large language models in recommender systems, including conversational recommendation, end-to-end recommendation, and language models as encoders.",
+  },
+  {
+    title: "Teaching and mentorship",
+    text: "Before beginning my doctoral studies, I taught in the Department of Electrical and Electronic Engineering at Port City International University in Bangladesh. My responsibilities included undergraduate teaching and thesis supervision, supporting 21 students through their thesis work.",
+  },
+  {
+    title: "Background",
+    text: "I earned my bachelor's degree in Electronics and Telecommunication Engineering from Chittagong University of Engineering and Technology in 2017. I began my doctoral studies at Montana State University in 2019.",
+  },
+];
+---
+
+<SiteLayout
+  title={`About | ${profile.name}`}
+  description="Learn about Siddat Nesar's background in machine learning, remote sensing, signal processing, and teaching."
+>
+  <article class="mx-auto max-w-3xl">
+    <a
+      href="/"
+      class="text-sm font-medium text-accent hover:underline"
+    >
+      ← Back to home
+    </a>
+
+    <header class="mt-10">
+      <p
+        class="font-mono text-xs uppercase tracking-widest text-accent"
+      >
+        About
+      </p>
+
+      <h1
+        class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl"
+      >
+        {profile.name}
+      </h1>
+
+      <p class="mt-6 text-xl leading-9 text-ink">
+        I’m a PhD candidate in Electrical Engineering at Montana
+        State University, working at the intersection of machine
+        learning, remote sensing, and sensor systems.
+      </p>
+    </header>
+
+    <div class="mt-12 divide-y divide-line">
+      {
+        background.map((section) => (
+          <section class="py-8 first:pt-0">
+            <h2 class="text-2xl font-semibold tracking-tight">
+              {section.title}
+            </h2>
+
+            <p class="mt-4 leading-8 text-muted">
+              {section.text}
+            </p>
+          </section>
+        ))
+      }
+    </div>
+
+    <nav
+      aria-label="Explore my work"
+      class="mt-8 flex flex-wrap gap-4 border-t border-line pt-8"
+    >
+      <a
+        href="/#work"
+        class="rounded-full border border-line bg-panel px-5 py-3 text-sm font-medium hover:border-accent"
+      >
+        Explore my research →
+      </a>
+
+      <a
+        href="/#publications"
+        class="rounded-full border border-line bg-panel px-5 py-3 text-sm font-medium hover:border-accent"
+      >
+        Read my publications →
+      </a>
+    </nav>
+  </article>
+</SiteLayout>
