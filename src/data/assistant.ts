@@ -1,0 +1,74 @@
+import { profile } from "./profile";
+import { projects } from "./projects";
+import { publications } from "./publications";
+import { experience } from "./experience";
+
+export interface KnowledgeEntry {
+  id: string;
+  title: string;
+  text: string;
+  url: string;
+}
+
+export const assistantKnowledge: KnowledgeEntry[] = [
+  {
+    id: "profile",
+    title: `About ${profile.name}`,
+    text: [
+      `Name: ${profile.name}`,
+      `Professional role: ${profile.role}`,
+    ].join("\n"),
+    url: "/",
+  },
+
+  {
+    id: "contact",
+    title: "Contact and GitHub",
+    text: [
+      `Contact ${profile.name} by email: ${profile.email}`,
+      `GitHub profile: ${profile.github}`,
+    ].join("\n"),
+    url: "/#contact",
+  },
+
+  ...projects.map((project) => ({
+    id: `project-${project.id}`,
+    title: project.title,
+    text: [
+      project.title,
+      `Year: ${project.year}`,
+      project.description,
+      ...(project.details ?? []).map(
+        (detail) => `${detail.label}: ${detail.text}`,
+      ),
+      `Topics: ${project.tags.join(", ")}`,
+    ].join("\n"),
+    url: project.pageUrl ?? "/#work",
+  })),
+
+  ...publications.map((publication) => ({
+    id: `publication-${publication.id}`,
+    title: publication.title,
+    text: [
+      publication.title,
+      `Authors: ${publication.authors}`,
+      `Published: ${publication.year}`,
+      `Publication type: ${publication.kind}`,
+      `Venue: ${publication.venue}`,
+      publication.summary,
+    ].join("\n"),
+    url: publication.doiUrl,
+  })),
+
+  ...experience.map((item) => ({
+    id: `experience-${item.id}`,
+    title: `${item.role} at ${item.organization}`,
+    text: [
+      `Role: ${item.role}`,
+      `Organization: ${item.organization}`,
+      `Dates: ${item.period}`,
+      ...item.highlights,
+    ].join("\n"),
+    url: "/#experience",
+  })),
+];
