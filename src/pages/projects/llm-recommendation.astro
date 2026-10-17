@@ -1,0 +1,231 @@
+---
+import { Image } from "astro:assets";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { profile } from "../../data/profile";
+import { projects } from "../../data/projects";
+import { publications } from "../../data/publications";
+
+const project = projects.find(
+  (item) => item.id === "llm-recommendation-review"
+);
+
+const publication = publications.find(
+  (item) => item.id === "llm-recommendation-review-2025"
+);
+
+if (!project || !project.image || !publication) {
+  throw new Error(
+    "The LLM project, its image, or its publication entry is missing."
+  );
+}
+
+const illustration = project.image;
+
+const themes = [
+  {
+    title: "Conversational recommendation",
+    text:
+      "Dialogue lets users express preferences and refine recommendations through an exchange with the system.",
+  },
+  {
+    title: "End-to-end recommendation",
+    text:
+      "Language models can produce recommendations directly from prompts and contextual information.",
+  },
+  {
+    title: "Language models as encoders",
+    text:
+      "Text representations can support recommendation models by capturing information about users and items.",
+  },
+];
+---
+
+<SiteLayout
+  title={`LLMs for Recommendation | ${profile.name}`}
+  description={project.description}
+>
+  <article>
+    <a
+      href="/#work"
+      class="text-sm font-medium text-accent hover:underline"
+    >
+      ← Back to selected work
+    </a>
+
+    <header
+      class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center"
+    >
+      <div>
+        <p
+          class="font-mono text-xs uppercase tracking-widest text-accent"
+        >
+          {project.category} · {project.year}
+        </p>
+
+        <h1
+          class="mt-4 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl"
+        >
+          {project.title}
+        </h1>
+
+        <p class="mt-6 text-lg leading-8 text-muted">
+          {project.description}
+        </p>
+
+        <ul
+          aria-label="Research topics"
+          class="mt-6 flex flex-wrap gap-2"
+        >
+          {
+            project.tags.map((tag) => (
+              <li class="rounded-full border border-line px-3 py-1 text-xs leading-6 text-muted">
+                {tag}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <figure class="mx-auto w-full max-w-md">
+        <div
+          class="aspect-square overflow-hidden rounded-3xl border border-line bg-panel"
+        >
+          <Image
+            src={illustration.src}
+            alt={illustration.alt}
+            width={800}
+            widths={[400, 800]}
+            sizes="(min-width: 1024px) 384px, (min-width: 640px) 448px, calc(100vw - 48px)"
+            format="webp"
+            quality={80}
+            loading="eager"
+            class="h-full w-full object-cover"
+          />
+        </div>
+
+        <figcaption class="mt-3 text-xs leading-6 text-muted">
+          {illustration.credit}
+        </figcaption>
+      </figure>
+    </header>
+
+    <div class="mx-auto mt-14 max-w-3xl space-y-12">
+      <section aria-labelledby="context-heading">
+        <h2
+          id="context-heading"
+          class="text-2xl font-semibold tracking-tight"
+        >
+          Research context
+        </h2>
+
+        <p class="mt-4 leading-8 text-muted">
+          The review traces how recommender systems have evolved
+          alongside their data: from ratings and structured knowledge
+          to language models trained on web-scale text.
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="contribution-heading"
+        class="rounded-3xl border border-line bg-panel p-6 sm:p-8"
+      >
+        <h2
+          id="contribution-heading"
+          class="text-2xl font-semibold tracking-tight"
+        >
+          My contribution
+        </h2>
+
+        <dl class="mt-5 space-y-5">
+          {
+            project.details?.map((detail) => (
+              <div>
+                <dt class="text-sm font-semibold text-ink">
+                  {detail.label}
+                </dt>
+                <dd class="mt-2 leading-8 text-muted">
+                  {detail.text}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section aria-labelledby="themes-heading">
+        <h2
+          id="themes-heading"
+          class="text-2xl font-semibold tracking-tight"
+        >
+          Three themes explored
+        </h2>
+
+        <ol class="mt-6 divide-y divide-line">
+          {
+            themes.map((theme, index) => (
+              <li class="grid grid-cols-[2rem_minmax(0,1fr)] gap-4 py-6 first:pt-0 last:pb-0">
+                <span
+                  aria-hidden="true"
+                  class="font-mono text-sm leading-8 text-accent"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+
+                <div>
+                  <h3 class="text-lg font-semibold leading-8">
+                    {theme.title}
+                  </h3>
+                  <p class="mt-2 leading-8 text-muted">
+                    {theme.text}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section
+        aria-labelledby="publication-heading"
+        class="border-t border-line pt-8"
+      >
+        <h2
+          id="publication-heading"
+          class="text-2xl font-semibold tracking-tight"
+        >
+          Publication
+        </h2>
+
+        <p class="mt-4 text-lg font-medium leading-8">
+          {publication.title}
+        </p>
+
+        <p class="mt-3 text-sm leading-7 text-muted">
+          {publication.authors}
+        </p>
+
+        <p class="mt-2 text-sm leading-7 text-muted">
+          <cite class="not-italic">{publication.venue}</cite>
+          {" · "}
+          {publication.year}
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={publication.url}
+            class="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-page hover:opacity-90"
+          >
+            Read the review →
+          </a>
+
+          <a
+            href="/publications/"
+            class="inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-panel px-6 py-3 text-sm font-semibold hover:border-accent"
+          >
+            All publications
+          </a>
+        </div>
+      </section>
+    </div>
+  </article>
+</SiteLayout>

@@ -2,6 +2,8 @@ import type { ImageMetadata } from "astro";
 import pvyDrone from "../assets/images/pvy-drone.png";
 import nextivityAudio from "../assets/images/nextivity-edge-audio.png";
 import sensorlogicRadar from "../assets/images/sensorlogic-radar.png";
+import soilPhImage from "../assets/images/soil-ph-satellite.png";
+import llmImage from "../assets/images/llm-recommendation.png";
 
 export interface Project {
   id: string;
@@ -90,6 +92,13 @@ export const projects: Project[] = [
     year: 2026,
     description:
       "Investigating satellite-based soil pH estimation and how predictive models generalize across agricultural fields.",
+    image: {
+      src: soilPhImage,
+      alt:
+        "Concept illustration of a satellite observing agricultural fields above a cutaway soil layer.",
+      credit:
+        "Concept illustration of agricultural remote sensing.",
+    },
     details: [
       {
         label: "Approach",
@@ -110,6 +119,47 @@ export const projects: Project[] = [
       {
         label: "Read paper",
         href: "https://doi.org/10.1109/IETC69527.2026.11568639",
+      },
+    ],
+  },
+
+  {
+    id: "llm-recommendation-review",
+    pageUrl: "/projects/llm-recommendation/",
+    title: "Large language models for recommender systems",
+    category: "Published review",
+    year: 2025,
+    description:
+      "A coauthored review of how large language models support conversational recommendation, end-to-end recommenders, and recommendation encoders.",
+    image: {
+      src: llmImage,
+      alt:
+        "Concept illustration connecting conversation bubbles with a network and recommendation tiles.",
+      credit:
+        "Concept illustration of language models and recommendation.",
+    },
+    details: [
+      {
+        label: "My contribution",
+        text:
+          "Contributed to Section 4, covering language models and recommendation, and to manuscript editing.",
+      },
+      {
+        label: "Publication",
+        text:
+          "Published in Discover Artificial Intelligence in 2025.",
+      },
+    ],
+    tags: [
+      "Large language models",
+      "Recommender systems",
+      "Transformers",
+      "Conversational AI",
+    ],
+    links: [
+      {
+        label: "Read paper",
+        href: "https://doi.org/10.1007/s44163-025-00334-5",
       },
     ],
   },
