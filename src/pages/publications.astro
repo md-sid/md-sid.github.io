@@ -42,7 +42,11 @@ const scholarUrl =
 
       <p class="mt-6 max-w-2xl text-lg leading-8 text-muted">
         Research spanning machine learning, remote sensing,
-        recommender systems, and sensor-based measurement.
+        recommender systems, audio analysis, and sensing technologies.
+      </p>
+
+      <p class="mt-3 text-sm text-muted">
+        {publications.length} publications listed
       </p>
 
       <a
@@ -106,7 +110,7 @@ const scholarUrl =
                         class="mt-3 text-xl font-semibold leading-8 tracking-tight"
                       >
                         <a
-                          href={publication.doiUrl}
+                          href={publication.url}
                           class="hover:text-accent"
                         >
                           {publication.title}
@@ -128,7 +132,7 @@ const scholarUrl =
                       </p>
 
                       <a
-                        href={publication.doiUrl}
+                        href={publication.url}
                         class="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline"
                         aria-label={`Read ${publication.title}`}
                       >

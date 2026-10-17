@@ -57,7 +57,7 @@ export const assistantKnowledge: KnowledgeEntry[] = [
       `Venue: ${publication.venue}`,
       publication.summary,
     ].join("\n"),
-    url: publication.doiUrl,
+    url: publication.url,
   })),
 
   ...experience.map((item) => ({
