@@ -24,7 +24,7 @@ import { publications } from "../data/publications";
   </p>
 
   <ul class="mt-8 space-y-4">
-    {publications.map((publication) => (
+    {publications.slice(0, 3).map((publication) => (
       <li>
         <article
           aria-labelledby={`${publication.id}-title`}
@@ -69,4 +69,12 @@ import { publications } from "../data/publications";
       </li>
     ))}
   </ul>
+  <div class="mt-8">
+    <a
+        href="/publications/"
+        class="inline-flex min-h-11 items-center rounded-full border border-line bg-panel px-5 py-3 text-sm font-semibold hover:border-accent"
+    >
+        Browse publications →
+    </a>
+  </div>
 </section>
