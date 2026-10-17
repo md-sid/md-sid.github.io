@@ -80,4 +80,35 @@ export const projects: Project[] = [
       },
     ],
   },
+
+  {
+    id: "soil-ph-estimation",
+    title: "Estimating soil pH from Sentinel-2 time series",
+    category: "Published research",
+    year: 2026,
+    description:
+      "Investigating satellite-based soil pH estimation and how predictive models generalize across agricultural fields.",
+    details: [
+      {
+        label: "Approach",
+        text: "Developed regression workflows using multi-temporal Sentinel-2 satellite observations to estimate soil pH.",
+      },
+      {
+        label: "Evaluation",
+        text: "Evaluated cross-field generalization to examine how models perform beyond the agricultural fields used for training.",
+      },
+    ],
+    tags: [
+      "Sentinel-2",
+      "Time series",
+      "Regression",
+      "Cross-field validation",
+    ],
+    links: [
+      {
+        label: "Read paper",
+        href: "https://doi.org/10.1109/IETC69527.2026.11568639",
+      },
+    ],
+  },
 ];
