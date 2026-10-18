@@ -1,0 +1,158 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { profile } from "../data/profile";
+import { teaching } from "../data/teaching";
+---
+
+<SiteLayout
+  title={`Teaching & Mentorship | ${profile.name}`}
+  description="Siddat Nesar's teaching experience in electrical engineering, course facilitation, undergraduate thesis supervision, and student mentorship."
+>
+  <div class="mx-auto max-w-4xl">
+    <a
+      href="/"
+      class="text-sm font-medium text-accent hover:underline"
+    >
+      ← Back to home
+    </a>
+
+    <header class="mt-10">
+      <p
+        class="font-mono text-xs uppercase tracking-widest text-accent"
+      >
+        Education
+      </p>
+
+      <h1
+        class="mt-4 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl"
+      >
+        Teaching & mentorship
+      </h1>
+
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-muted">
+        My teaching experience spans undergraduate instruction,
+        course facilitation, thesis supervision, and student
+        mentorship in electrical engineering.
+      </p>
+    </header>
+
+    <section
+      aria-labelledby="supervision-heading"
+      class="mt-10 rounded-3xl border border-line bg-panel p-6 sm:p-8"
+    >
+      <div class="grid gap-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-8">
+        <p class="text-5xl font-semibold tracking-tight text-accent">
+          21
+        </p>
+
+        <div>
+          <h2
+            id="supervision-heading"
+            class="text-xl font-semibold"
+          >
+            Undergraduate students supervised
+          </h2>
+
+          <p class="mt-2 max-w-2xl text-sm leading-7 text-muted">
+            Senior thesis supervision during my appointment at
+            Port City International University.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="appointments-heading"
+      class="mt-14"
+    >
+      <h2
+        id="appointments-heading"
+        class="text-2xl font-semibold tracking-tight"
+      >
+        Teaching appointments
+      </h2>
+
+      <ol class="mt-8 space-y-8">
+        {
+          teaching.map((appointment) => (
+            <li>
+              <article
+                id={appointment.id}
+                aria-labelledby={`title-${appointment.id}`}
+                class="scroll-mt-8 rounded-3xl border border-line bg-panel p-6 sm:p-8"
+              >
+                <p class="font-mono text-xs leading-6 text-accent">
+                  {appointment.period}
+                </p>
+
+                <h3
+                  id={`title-${appointment.id}`}
+                  class="mt-3 text-2xl font-semibold tracking-tight"
+                >
+                  {appointment.role}
+                </h3>
+
+                <p class="mt-3 font-medium text-ink">
+                  {appointment.institution}
+                </p>
+
+                <p class="mt-1 text-sm leading-7 text-muted">
+                  {appointment.department}
+                </p>
+
+                <p class="mt-5 leading-8 text-muted">
+                  {appointment.description}
+                </p>
+
+                <div class="mt-7 border-t border-line pt-6">
+                  <h4 class="text-sm font-semibold text-ink">
+                    {appointment.courseLabel}
+                  </h4>
+
+                  <ul class="mt-4 flex flex-wrap gap-2">
+                    {appointment.courses.map((course) => (
+                      <li class="rounded-full border border-line bg-page px-3 py-2 text-xs leading-5 text-muted">
+                        {course}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="mt-7">
+                  <h4 class="text-sm font-semibold text-ink">
+                    Teaching and mentoring responsibilities
+                  </h4>
+
+                  <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-muted">
+                    {appointment.highlights.map((highlight) => (
+                      <li>{highlight}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <nav
+      aria-label="Explore more"
+      class="mt-12 flex flex-wrap gap-3 border-t border-line pt-8"
+    >
+      <a
+        href="/about/"
+        class="inline-flex min-h-11 items-center rounded-full border border-line bg-panel px-5 py-3 text-sm font-semibold hover:border-accent"
+      >
+        About me →
+      </a>
+
+      <a
+        href="/#work"
+        class="inline-flex min-h-11 items-center rounded-full border border-line bg-panel px-5 py-3 text-sm font-semibold hover:border-accent"
+      >
+        Explore my research →
+      </a>
+    </nav>
+  </div>
+</SiteLayout>

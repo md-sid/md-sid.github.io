@@ -2,6 +2,7 @@ import { profile } from "./profile";
 import { projects } from "./projects";
 import { publications } from "./publications";
 import { experience } from "./experience";
+import { teaching } from "./teaching";
 
 export interface KnowledgeEntry {
   id: string;
@@ -70,5 +71,20 @@ export const assistantKnowledge: KnowledgeEntry[] = [
       ...item.highlights,
     ].join("\n"),
     url: "/#experience",
+  })),
+    ...teaching.map((appointment) => ({
+    id: `teaching-${appointment.id}`,
+    title: `${appointment.role} at ${appointment.institution}`,
+    text: [
+      "Teaching and mentorship",
+      `Role: ${appointment.role}`,
+      `Institution: ${appointment.institution}`,
+      `Department: ${appointment.department}`,
+      `Dates: ${appointment.period}`,
+      appointment.description,
+      `${appointment.courseLabel}: ${appointment.courses.join(", ")}`,
+      ...appointment.highlights,
+    ].join("\n"),
+    url: `/teaching/#${appointment.id}`,
   })),
 ];
