@@ -1,0 +1,280 @@
+---
+import { Image } from "astro:assets";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { profile } from "../../data/profile";
+import { projects } from "../../data/projects";
+import { publications } from "../../data/publications";
+
+const project = projects.find(
+  (item) => item.id === "contactless-respiration"
+);
+
+if (!project || !project.image) {
+  throw new Error("The respiration project or its image is missing.");
+}
+
+const illustration = project.image;
+
+const publicationIds = [
+  "touchless-respiratory-monitor-2021",
+  "touchless-respiratory-improvements-2022",
+  "respiratory-posture-2023",
+];
+
+const relatedPublications = publicationIds.map((id) => {
+  const publication = publications.find((item) => item.id === id);
+
+  if (!publication) {
+    throw new Error(`Missing respiration publication: ${id}`);
+  }
+
+  return publication;
+});
+
+const researchAreas = [
+  {
+    title: "LiDAR sensing",
+    text:
+      "Distance measurements capture changes in the body surface associated with breathing.",
+  },
+  {
+    title: "Thermal sensing",
+    text:
+      "Temperature changes around the nose and mouth provide information about breathing cycles.",
+  },
+  {
+    title: "Posture recognition",
+    text:
+      "Related work examines supine and lateral recumbent positions to support automatic respiratory measurements.",
+  },
+];
+---
+
+<SiteLayout
+  title={`Contactless Respiration Monitoring | ${profile.name}`}
+  description={project.description}
+>
+  <article>
+    <a
+      href="/#work"
+      class="text-sm font-medium text-accent hover:underline"
+    >
+      ← Back to selected work
+    </a>
+
+    <header
+      class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-center"
+    >
+      <div>
+        <p
+          class="font-mono text-xs uppercase tracking-widest text-accent"
+        >
+          {project.category} · {project.year}
+        </p>
+
+        <h1
+          class="mt-4 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl"
+        >
+          {project.title}
+        </h1>
+
+        <p class="mt-6 text-lg leading-8 text-muted">
+          {project.description}
+        </p>
+
+        <ul
+          aria-label="Research topics"
+          class="mt-6 flex flex-wrap gap-2"
+        >
+          {
+            project.tags.map((tag) => (
+              <li class="rounded-full border border-line px-3 py-1 text-xs leading-6 text-muted">
+                {tag}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <figure class="mx-auto w-full max-w-md">
+        <div
+          class="aspect-square overflow-hidden rounded-3xl border border-line bg-panel"
+        >
+          <Image
+            src={illustration.src}
+            alt={illustration.alt}
+            width={800}
+            widths={[400, 800]}
+            sizes="(min-width: 1024px) 384px, (min-width: 640px) 448px, calc(100vw - 48px)"
+            format="webp"
+            quality={80}
+            loading="eager"
+            class="h-full w-full object-cover"
+          />
+        </div>
+
+        <figcaption class="mt-3 text-xs leading-6 text-muted">
+          {illustration.credit}
+        </figcaption>
+      </figure>
+    </header>
+
+    <div class="mx-auto mt-14 max-w-3xl space-y-12">
+      <section aria-labelledby="question-heading">
+        <h2
+          id="question-heading"
+          class="text-2xl font-semibold tracking-tight"
+        >
+          The research question
+        </h2>
+
+        <p class="mt-4 leading-8 text-muted">
+          How can optical sensors estimate breathing rate and
+          breath volume while reducing the need for equipment
+          attached to the person being monitored?
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="background-heading"
+        class="rounded-3xl border border-line bg-panel p-6 sm:p-8"
+      >
+        <h2
+          id="background-heading"
+          class="text-2xl font-semibold tracking-tight"
+        >
+          My research background
+        </h2>
+
+        <p class="mt-4 leading-8 text-muted">
+          I completed my M.S. in Electrical Engineering at Montana
+          State University in 2021. My thesis investigated touchless
+          thermal and LiDAR sensing for respiratory measurements.
+          The publications below document this research direction
+          and subsequent related work.
+        </p>
+
+        <dl class="mt-6 space-y-5">
+          {
+            project.details?.map((detail) => (
+              <div>
+                <dt class="text-sm font-semibold text-ink">
+                  {detail.label}
+                </dt>
+                <dd class="mt-2 text-sm leading-7 text-muted">
+                  {detail.text}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section aria-labelledby="approach-heading">
+        <h2
+          id="approach-heading"
+          class="text-2xl font-semibold tracking-tight"
+        >
+          Sensing and analysis
+        </h2>
+
+        <div class="mt-6 space-y-6">
+          {
+            researchAreas.map((area) => (
+              <section class="border-l-2 border-line pl-5">
+                <h3 class="text-lg font-semibold">
+                  {area.title}
+                </h3>
+                <p class="mt-2 leading-8 text-muted">
+                  {area.text}
+                </p>
+              </section>
+            ))
+          }
+        </div>
+      </section>
+
+      <section aria-labelledby="evaluation-heading">
+        <h2
+          id="evaluation-heading"
+          class="text-2xl font-semibold tracking-tight"
+        >
+          Sensor configuration and evaluation
+        </h2>
+
+        <p class="mt-4 leading-8 text-muted">
+          The 2022 study investigated a revised LiDAR orientation
+          and a multi-pixel thermal camera. It compared LiDAR-based
+          tidal-volume estimates with spirometer measurements,
+          examining how sensor configuration affects the recorded
+          respiratory information.
+        </p>
+
+        <p class="mt-4 text-sm leading-7 text-muted">
+          The linked papers describe the experimental setups,
+          evaluation conditions, and reported results.
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="papers-heading"
+        class="border-t border-line pt-8"
+      >
+        <h2
+          id="papers-heading"
+          class="text-2xl font-semibold tracking-tight"
+        >
+          Related publications
+        </h2>
+
+        <ol class="mt-6 space-y-4">
+          {
+            relatedPublications.map((publication) => (
+              <li>
+                <article class="rounded-2xl border border-line bg-panel p-6">
+                  <p class="font-mono text-xs text-accent">
+                    {publication.year} · {publication.kind}
+                  </p>
+
+                  <h3 class="mt-3 text-lg font-semibold leading-8">
+                    <a
+                      href={publication.url}
+                      class="hover:text-accent"
+                    >
+                      {publication.title}
+                    </a>
+                  </h3>
+
+                  <p class="mt-3 text-sm leading-7 text-muted">
+                    {publication.authors}
+                  </p>
+
+                  <p class="mt-2 text-sm leading-7 text-muted">
+                    <cite class="not-italic">
+                      {publication.venue}
+                    </cite>
+                  </p>
+
+                  <a
+                    href={publication.url}
+                    aria-label={`Read ${publication.title}`}
+                    class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline"
+                  >
+                    Read publication →
+                  </a>
+                </article>
+              </li>
+            ))
+          }
+        </ol>
+
+        <a
+          href="/publications/"
+          class="mt-8 inline-flex min-h-11 items-center rounded-full border border-line bg-panel px-5 py-3 text-sm font-semibold hover:border-accent"
+        >
+          Browse all publications →
+        </a>
+      </section>
+    </div>
+  </article>
+</SiteLayout>

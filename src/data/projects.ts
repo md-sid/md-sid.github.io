@@ -4,6 +4,7 @@ import nextivityAudio from "../assets/images/nextivity-edge-audio.png";
 import sensorlogicRadar from "../assets/images/sensorlogic-radar.png";
 import soilPhImage from "../assets/images/soil-ph-satellite.png";
 import llmImage from "../assets/images/llm-recommendation.png";
+import respirationImage from "../assets/images/contactless-respiration.png";
 
 export interface Project {
   id: string;
@@ -160,6 +161,53 @@ export const projects: Project[] = [
       {
         label: "Read paper",
         href: "https://doi.org/10.1007/s44163-025-00334-5",
+      },
+    ],
+  },
+
+  {
+    id: "contactless-respiration",
+    pageUrl: "/projects/contactless-respiration/",
+    title: "Contactless respiration monitoring",
+    category: "Master’s research",
+    year: 2021,
+    description:
+      "Investigated respiratory rate and tidal volume estimation using thermal and LiDAR sensors during my master’s research at Montana State University.",
+    image: {
+      src: respirationImage,
+      alt:
+        "Concept illustration of optical sensors observing a reclining figure without attached monitoring equipment.",
+      credit:
+        "Concept illustration of contactless respiratory sensing.",
+    },
+    details: [
+      {
+        label: "Master’s thesis",
+        text:
+          "Monitoring of Respiratory Rate and Tidal Volume via Touchless Thermal and Lidar Sensors.",
+      },
+      {
+        label: "Research focus",
+        text:
+          "Combined optical sensing and signal processing to study breathing-related measurements.",
+      },
+      {
+        label: "Related publications",
+        text:
+          "Coauthored studies published in 2021–2023 on touchless monitoring, sensor configuration, and posture recognition.",
+      },
+    ],
+    tags: [
+      "LiDAR",
+      "Thermal sensing",
+      "Signal processing",
+      "Respiratory monitoring",
+      "Posture recognition",
+    ],
+    links: [
+      {
+        label: "Read related paper",
+        href: "https://doi.org/10.1109/AERO53065.2022.9843494",
       },
     ],
   },
