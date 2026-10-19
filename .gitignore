@@ -22,3 +22,11 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# AskSid backend dependencies and local runtime files
+/workers/ask-sid/node_modules/
+/workers/ask-sid/.wrangler/
+
+# AskSid local secrets
+/workers/ask-sid/.dev.vars*
+/workers/ask-sid/.env*
