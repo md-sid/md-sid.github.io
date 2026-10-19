@@ -26,10 +26,11 @@ export const assistantKnowledge: KnowledgeEntry[] = [
     id: "contact",
     title: "Contact and GitHub",
     text: [
-      `Contact ${profile.name} by email: ${profile.email}`,
+      `Contact ${profile.name} through the contact form.`,
+      "Use the form for research questions, collaboration, and professional opportunities.",
       `GitHub profile: ${profile.github}`,
     ].join("\n"),
-    url: "/#contact",
+    url: profile.contactUrl,
   },
 
   ...projects.map((project) => ({

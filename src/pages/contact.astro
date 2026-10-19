@@ -1,0 +1,253 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { profile } from "../data/profile";
+
+const accessKey = "e2f7d4cc-9bef-4459-a246-1471ddc63168";
+
+if (accessKey === "PASTE_YOUR_ACCESS_KEY_HERE") {
+  throw new Error("Add your Web3Forms access key in contact.astro.");
+}
+---
+
+<SiteLayout
+  title={`Contact | ${profile.name}`}
+  description="Contact Siddat Nesar about research, collaboration, and professional opportunities."
+>
+  <div class="mx-auto max-w-2xl">
+    <a
+      href="/"
+      class="text-sm font-medium text-accent hover:underline"
+    >
+      ← Back to home
+    </a>
+
+    <header class="mt-10">
+      <p
+        class="font-mono text-xs uppercase tracking-widest text-accent"
+      >
+        Contact
+      </p>
+
+      <h1
+        class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl"
+      >
+        Let’s connect.
+      </h1>
+
+      <p class="mt-6 text-lg leading-8 text-muted">
+        Get in touch about research, collaboration, or professional
+        opportunities.
+      </p>
+    </header>
+
+    <div class="mt-10 rounded-3xl border border-line bg-panel p-6 sm:p-8">
+      <form
+        id="contact-form"
+        action="https://api.web3forms.com/submit"
+        method="POST"
+        aria-describedby="contact-privacy"
+      >
+        <input type="hidden" name="access_key" value={accessKey} />
+
+        <input
+          type="hidden"
+          name="subject"
+          value="New message from Siddat Nesar’s portfolio"
+        />
+
+        <input
+          type="hidden"
+          name="from_name"
+          value="Portfolio contact form"
+        />
+
+        <input
+          type="hidden"
+          name="redirect"
+          value="https://web3forms.com/success"
+        />
+
+        <input
+          type="checkbox"
+          name="botcheck"
+          class="hidden"
+          tabindex="-1"
+          aria-hidden="true"
+          autocomplete="off"
+        />
+
+        <fieldset id="contact-fields" class="space-y-6">
+          <legend class="sr-only">Your contact details and message</legend>
+
+          <div>
+            <label for="contact-name" class="block text-sm font-medium">
+              Your name
+            </label>
+
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              maxlength="100"
+              class="mt-2 min-h-12 w-full rounded-xl border border-line bg-page px-4 py-3 text-ink"
+            />
+          </div>
+
+          <div>
+            <label for="contact-email" class="block text-sm font-medium">
+              Your email
+            </label>
+
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="254"
+              aria-describedby="reply-note"
+              class="mt-2 min-h-12 w-full rounded-xl border border-line bg-page px-4 py-3 text-ink"
+            />
+
+            <p id="reply-note" class="mt-2 text-xs leading-6 text-muted">
+              The address I can use to reply.
+            </p>
+          </div>
+
+          <div>
+            <label for="contact-message" class="block text-sm font-medium">
+              Your message
+            </label>
+
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="7"
+              required
+              minlength="10"
+              maxlength="5000"
+              class="mt-2 w-full resize-y rounded-xl border border-line bg-page px-4 py-3 leading-7 text-ink"
+            ></textarea>
+          </div>
+
+          <button
+            id="contact-submit"
+            type="submit"
+            class="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-page hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
+          >
+            Send message
+          </button>
+        </fieldset>
+
+        <p
+          id="contact-status"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          class="mt-4 text-sm leading-7 text-ink"
+        ></p>
+
+        <p
+          id="contact-privacy"
+          class="mt-6 border-t border-line pt-5 text-xs leading-6 text-muted"
+        >
+          Your name, email, and message are processed by Web3Forms
+          and sent to my inbox.
+          <a
+            href="https://web3forms.com/privacy"
+            class="underline underline-offset-4 hover:text-ink"
+          >
+            Privacy policy
+          </a>
+        </p>
+
+        <noscript>
+          <p class="mt-4 text-sm leading-7 text-muted">
+            After submission, you’ll continue to Web3Forms’
+            confirmation page.
+          </p>
+        </noscript>
+      </form>
+    </div>
+
+    <a
+      href={profile.github}
+      class="mt-8 inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline"
+    >
+      Explore my GitHub →
+    </a>
+  </div>
+</SiteLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+  const fields =
+    document.querySelector<HTMLFieldSetElement>("#contact-fields");
+  const button =
+    document.querySelector<HTMLButtonElement>("#contact-submit");
+  const status =
+    document.querySelector<HTMLParagraphElement>("#contact-status");
+
+  if (form && fields && button && status) {
+    let submitting = false;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (submitting || !form.reportValidity()) return;
+
+      const formData = new FormData(form);
+
+      // Native submissions use the redirect; JavaScript shows feedback here.
+      formData.delete("redirect");
+
+      if (formData.has("botcheck")) {
+        status.textContent = "The form could not be submitted.";
+        return;
+      }
+
+      submitting = true;
+      fields.disabled = true;
+      form.setAttribute("aria-busy", "true");
+      button.textContent = "Sending…";
+      status.textContent = "Submitting your message…";
+
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 25000);
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(Object.fromEntries(formData.entries())),
+          signal: controller.signal,
+        });
+
+        const result: { success?: boolean } = await response.json();
+
+        if (response.ok && result.success === true) {
+          status.textContent =
+            "Thank you—your message has been submitted.";
+          form.reset();
+        } else {
+          status.textContent =
+            "Your message could not be submitted. Please try again later. Your text is still here.";
+        }
+      } catch {
+        status.textContent =
+          "I couldn’t confirm the submission. Your text is still here. Check your connection before trying again.";
+      } finally {
+        window.clearTimeout(timeout);
+        submitting = false;
+        fields.disabled = false;
+        form.setAttribute("aria-busy", "false");
+        button.textContent = "Send message";
+      }
+    });
+  }
+</script>
