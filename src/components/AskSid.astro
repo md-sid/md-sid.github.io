@@ -1,0 +1,217 @@
+---
+const endpoint =
+  import.meta.env.PUBLIC_ASKSID_API_URL ??
+  (import.meta.env.DEV ? "http://127.0.0.1:8787/chat" : "");
+---
+
+<div data-asksid-exclude>
+  <button
+    id="asksid-launcher"
+    type="button"
+    hidden
+    aria-haspopup="dialog"
+    aria-controls="asksid-dialog"
+    aria-expanded="false"
+    class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-semibold text-page shadow-xl transition hover:opacity-90"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      aria-hidden="true"
+    >
+      <path
+        d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"
+      />
+    </svg>
+    AskSid
+  </button>
+
+  <dialog
+    id="asksid-dialog"
+    data-endpoint={endpoint}
+    aria-labelledby="asksid-title"
+    aria-describedby="asksid-subtitle"
+    class="rounded-3xl border border-line bg-panel text-ink shadow-2xl"
+  >
+    <div class="flex h-full min-h-0 flex-col">
+      <header class="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+        <div>
+          <h2 id="asksid-title" class="text-lg font-semibold">
+            AskSid
+          </h2>
+          <p id="asksid-subtitle" class="mt-1 text-xs text-muted">
+            AI guide to my research & experience
+          </p>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button
+            id="asksid-clear"
+            type="button"
+            class="min-h-11 rounded-xl px-3 text-xs font-medium text-muted hover:bg-page hover:text-ink"
+          >
+            Clear
+          </button>
+
+          <button
+            id="asksid-close"
+            type="button"
+            autofocus
+            aria-label="Close AskSid"
+            class="flex h-11 w-11 items-center justify-center rounded-xl text-2xl text-muted hover:bg-page hover:text-ink"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+      </header>
+
+      <div
+        id="asksid-messages"
+        class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4"
+      >
+        <div id="asksid-welcome">
+          <p class="text-sm leading-6 text-ink">
+            Hi! I’m AskSid, an AI guide to Siddat’s work.
+            What would you like to explore?
+          </p>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-question="Tell me about Siddat's research."
+              class="rounded-full border border-line px-3 py-2 text-xs text-ink hover:border-accent disabled:opacity-50"
+            >
+              Research
+            </button>
+
+            <button
+              type="button"
+              data-question="Tell me about Siddat's LLM paper."
+              class="rounded-full border border-line px-3 py-2 text-xs text-ink hover:border-accent disabled:opacity-50"
+            >
+              LLM paper
+            </button>
+
+            <button
+              type="button"
+              data-question="What did Siddat do at Nextivity?"
+              class="rounded-full border border-line px-3 py-2 text-xs text-ink hover:border-accent disabled:opacity-50"
+            >
+              Industry experience
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="asksid-log"
+          role="log"
+          aria-label="AskSid conversation"
+          aria-live="polite"
+          aria-relevant="additions"
+          class="space-y-4"
+        ></div>
+      </div>
+
+      <div class="border-t border-line p-4">
+        <form id="asksid-form" class="flex items-end gap-2">
+          <label for="asksid-input" class="sr-only">
+            Your question
+          </label>
+
+          <textarea
+            id="asksid-input"
+            name="message"
+            rows="2"
+            required
+            maxlength="1000"
+            placeholder="Ask about Siddat’s work…"
+            class="min-w-0 flex-1 resize-none rounded-2xl border border-line bg-page px-3 py-3 text-base leading-6 text-ink placeholder:text-muted disabled:opacity-50"
+          ></textarea>
+
+          <button
+            id="asksid-send"
+            type="submit"
+            class="min-h-11 rounded-full bg-accent px-4 py-3 text-sm font-semibold text-page hover:opacity-90 disabled:cursor-wait disabled:opacity-50"
+          >
+            Send
+          </button>
+        </form>
+
+        <p
+          id="asksid-status"
+          role="status"
+          aria-live="polite"
+          class="mt-2 min-h-5 text-xs leading-5 text-muted"
+        ></p>
+
+        <p class="mt-2 text-xs leading-5 text-muted">
+          AI answers may be inaccurate. Messages are sent to
+          Cloudflare for processing.
+        </p>
+
+        <div class="mt-3 flex gap-4 text-xs">
+          <a
+            href="/publications/"
+            class="text-accent underline underline-offset-4"
+          >
+            Publications
+          </a>
+          <a
+            href="/contact/"
+            class="text-accent underline underline-offset-4"
+          >
+            Contact Siddat
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  import "../scripts/asksid-chat";
+</script>
+
+<style>
+  #asksid-launcher {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 50;
+  }
+
+  #asksid-launcher[hidden] {
+    display: none;
+  }
+
+  #asksid-dialog {
+    position: fixed;
+    inset: auto;
+    right: 1rem;
+    bottom: 5.5rem;
+    width: min(26rem, calc(100vw - 2rem));
+    height: min(38rem, calc(100dvh - 7rem));
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #asksid-dialog::backdrop {
+    background: rgb(0 0 0 / 22%);
+  }
+
+  @media (max-width: 639px) {
+    #asksid-dialog {
+      inset: 1rem;
+      width: calc(100vw - 2rem);
+      height: calc(100dvh - 2rem);
+    }
+  }
+</style>

@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import { profile } from "../data/profile";
+import AskSid from "../components/AskSid.astro";
 
 interface Props {
   title?: string;
@@ -51,5 +52,6 @@ const {
         © {new Date().getFullYear()} {profile.name}
       </div>
     </footer>
+    <AskSid />
   </body>
 </html>
