@@ -1,5 +1,7 @@
 /// <reference path="../worker-configuration.d.ts" />
 
+import portfolio from "./data/portfolio.json";
+
 const MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8";
 
 const SYSTEM_PROMPT = `
@@ -39,6 +41,7 @@ export default {
         ok: true,
         service: "AskSid",
         message: "The backend is running.",
+        knowledgeEntries: portfolio.entries.length,
       });
     }
 
