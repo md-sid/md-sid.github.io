@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { extractPortfolioPages } from "./extract-portfolio-pages.mjs";
 
 const source = new URL(
   "../dist/assistant-knowledge.json",
@@ -23,9 +24,14 @@ async function syncKnowledge() {
     throw new Error("The portfolio knowledge file has no entries.");
   }
 
+  const pageEntries = await extractPortfolioPages(
+    new URL("../dist/", import.meta.url),
+  );
+
+  const allEntries = [...data.entries, ...pageEntries];
   const seenIds = new Set();
 
-  const entries = data.entries.map((entry, index) => {
+  const entries = allEntries.map((entry, index) => {
     if (!entry || typeof entry !== "object") {
       throw new Error(`Entry ${index + 1} is invalid.`);
     }
