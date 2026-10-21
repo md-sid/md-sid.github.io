@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "wrangler dev --local --ip 127.0.0.1 --port 8787"
+    "dev": "wrangler dev --ip 127.0.0.1 --port 8787"
   },
   "keywords": [],
   "author": "",
