@@ -48,7 +48,58 @@ function scoreDocument(
   }, 0);
 }
 
+function isOverviewQuestion(message: string): boolean {
+  const normalized = message
+    .toLowerCase()
+    .replace(/[’']/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const person = "(?:sid|siddat(?: nesar)?|md siddat(?: bin)? nesar|he)";
+
+  const patterns = [
+    new RegExp(`^(?:who is|whos) ${person}$`),
+
+    /^(?:tell me|tell us|tell me more|what can you tell me) about (?:sid|siddat(?: nesar)?|him)$/,
+
+    /^(?:introduce|describe) (?:sid|siddat(?: nesar)?|him)$/,
+
+    /^(?:give me|show me) (?:a |an )?(?:brief )?(?:overview|introduction|bio|biography)(?: of| about| for)? (?:sid|siddat(?: nesar)?|him)$/,
+
+    /^(?:what is|whats) (?:sids|siddats|siddat nesars|his) background$/,
+  ];
+
+  return patterns.some((pattern) => pattern.test(normalized));
+}
+
+function overviewEntries() {
+  const counts = new Map<string, number>();
+
+  return portfolio.entries
+    .filter((entry) => {
+      return entry.url === "/" || entry.url === "/about/";
+    })
+    .filter((entry) => {
+      const count = counts.get(entry.url) ?? 0;
+
+      // Keep context focused: at most two passages per page.
+      if (count >= 2) return false;
+
+      counts.set(entry.url, count + 1);
+      return true;
+    })
+    .slice(0, 4);
+}
+
 export function retrieve(message: string, history: ChatMessage[]) {
+  if (isOverviewQuestion(message)) {
+    const overview = overviewEntries();
+
+    if (overview.length > 0) {
+      return overview;
+    }
+  }
   const currentTerms = terms(message);
   const previousQuestion = [...history]
     .reverse()
