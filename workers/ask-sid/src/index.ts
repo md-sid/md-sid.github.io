@@ -120,6 +120,58 @@ export default {
 
     let chat: ReturnType<typeof parseChat>;
 
+    // Apply the limit before reading the chat body or invoking AI.
+    const clientIp =
+      request.headers.get("CF-Connecting-IP") ?? "local-development";
+
+    let limitStatus: 429 | 503 | null = null;
+
+    try {
+      const decision = await env.CHAT_RATE_LIMITER.limit({
+        key: `asksid:chat:${clientIp}`,
+      });
+
+      if (!decision.success) {
+        limitStatus = 429;
+      }
+    } catch {
+      // If the limiter fails, avoid making an unprotected AI request.
+      console.error("AskSid rate limiter unavailable.");
+      limitStatus = 503;
+    }
+
+    if (limitStatus !== null) {
+      const responseHeaders = new Headers({
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store",
+        "Retry-After": "60",
+        "Vary": "Origin",
+      });
+
+      const requestOrigin = request.headers.get("Origin");
+
+      if (
+        requestOrigin === "http://localhost:4321" ||
+        requestOrigin === "http://127.0.0.1:4321"
+      ) {
+        responseHeaders.set("Access-Control-Allow-Origin", requestOrigin);
+      }
+
+      return new Response(
+        JSON.stringify({
+          ok: false,
+          error:
+            limitStatus === 429
+              ? "rate_limited"
+              : "temporarily_unavailable",
+        }),
+        {
+          status: limitStatus,
+          headers: responseHeaders,
+        },
+      );
+    }
+
     try {
       const raw = await request.text();
 

@@ -11,6 +11,8 @@ type Turn = {
   sources: Source[];
 };
 
+class ChatRateLimitError extends Error {}
+
 function element<T extends HTMLElement>(id: string): T {
   const found = document.getElementById(id);
   if (!found) throw new Error(`Missing AskSid element: ${id}`);
@@ -337,6 +339,10 @@ form.addEventListener("submit", async (event) => {
       signal: controller.signal,
     });
 
+    if (response.status === 429) {
+      throw new ChatRateLimitError();
+    }
+
     const result: unknown = await response.json();
 
     // Ignore a response if the conversation was cleared.
@@ -372,7 +378,7 @@ form.addEventListener("submit", async (event) => {
       result.mode === "search"
         ? "Portfolio search response."
         : "";
-  } catch {
+  } catch (error) {
     if (activeRequest !== controller) return;
 
     pendingMessage.remove();
@@ -380,7 +386,9 @@ form.addEventListener("submit", async (event) => {
     welcome.hidden = turns.length > 0;
 
     statusLine.textContent =
-      "Couldn't get an answer. Your question is still here—please try again.";
+      error instanceof ChatRateLimitError
+        ? "A few too many messages just now. Please wait about a minute, then send your question again."
+        : "Couldn't get an answer. Your question is still here—please try again.";
   } finally {
     window.clearTimeout(timeout);
 
