@@ -1,0 +1,49 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  title="Page not found | Siddat Nesar"
+  description="This page could not be found. Explore Siddat Nesar’s research, publications, and experience."
+>
+  <section
+    data-asksid-exclude
+    class="mx-auto flex min-h-[55vh] max-w-2xl flex-col justify-center py-12"
+  >
+    <p class="font-mono text-sm uppercase tracking-widest text-accent">
+      Error 404
+    </p>
+
+    <h1 class="mt-5 text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
+      This page couldn’t be found.
+    </h1>
+
+    <p class="mt-6 max-w-xl text-lg leading-8 text-muted">
+      The link may have changed, or the address may contain a typo.
+      You can explore my work or get in touch below.
+    </p>
+
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a
+        href="/"
+        class="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-page hover:opacity-90"
+      >
+        Back to homepage
+      </a>
+
+      <a
+        href="/#work"
+        class="inline-flex items-center justify-center rounded-full border border-line bg-panel px-6 py-3 text-sm font-semibold text-ink hover:border-accent"
+      >
+        Explore my work
+      </a>
+
+      <a
+        href="/contact/"
+        class="inline-flex items-center justify-center rounded-full border border-line px-6 py-3 text-sm font-semibold text-ink hover:border-accent"
+      >
+        Get in touch
+      </a>
+    </div>
+  </section>
+</SiteLayout>
