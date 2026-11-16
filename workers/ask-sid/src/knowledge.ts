@@ -100,6 +100,7 @@ export function retrieve(message: string, history: ChatMessage[]) {
       return overview;
     }
   }
+  
   const currentTerms = terms(message);
   const previousQuestion = [...history]
     .reverse()

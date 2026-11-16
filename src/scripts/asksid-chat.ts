@@ -188,7 +188,7 @@ function setBusy(busy: boolean) {
 function openChat(trigger: HTMLElement = launcher) {
   returnFocus = trigger;
 
-  if (!dialog.open) dialog.showModal();
+  if (!dialog.open) dialog.show();
 
   launcher.setAttribute("aria-expanded", "true");
   scrollToLatest();
@@ -201,8 +201,28 @@ function openChat(trigger: HTMLElement = launcher) {
   }
 }
 
-launcher.addEventListener("click", () => openChat());
+launcher.addEventListener("click", () => {
+  if (dialog.open) {
+    dialog.close();
+  } else {
+    openChat();
+  }
+});
 closeButton.addEventListener("click", () => dialog.close());
+
+document.addEventListener("keydown", (event) => {
+  if (
+    event.key !== "Escape" ||
+    event.defaultPrevented ||
+    event.isComposing ||
+    !dialog.open
+  ) {
+    return;
+  }
+
+  event.preventDefault();
+  dialog.close();
+});
 
 dialog.addEventListener("close", () => {
   launcher.setAttribute("aria-expanded", "false");
