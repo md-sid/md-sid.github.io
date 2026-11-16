@@ -256,6 +256,7 @@ export const projects: Project[] = [
   },
   {
     id: "sensorlogic-radar-posture",
+    pageUrl: "/projects/sensorlogic-radar-posture/",
     title: "Human posture recognition with mmWave radar",
     category: "Industry experience · SensorLogic",
     year: 2021,
