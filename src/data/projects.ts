@@ -215,6 +215,7 @@ export const projects: Project[] = [
 
   {
     id: "nextivity-embedded-audio",
+    pageUrl: "/projects/nextivity-embedded-audio/",
     title: "Acoustic event detection with embedded machine learning",
     category: "Industry experience · Nextivity",
     year: 2025,
