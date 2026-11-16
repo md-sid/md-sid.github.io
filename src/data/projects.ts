@@ -88,6 +88,7 @@ export const projects: Project[] = [
 
   {
     id: "soil-ph-estimation",
+    pageUrl: "/projects/soil-ph-estimation/",
     title: "Estimating soil pH from Sentinel-2 time series",
     category: "Published research",
     year: 2026,
