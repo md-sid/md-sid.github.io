@@ -15,7 +15,7 @@ import { publications } from "../data/publications";
     id="publications-heading"
     class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
   >
-    Published research.
+    Selected publications
   </h2>
 
   <p class="mt-4 max-w-2xl leading-8 text-muted">
@@ -44,7 +44,7 @@ import { publications } from "../data/publications";
             id={`${publication.id}-title`}
             class="mt-4 max-w-3xl text-xl leading-snug font-semibold tracking-tight sm:text-2xl"
           >
-            {publication.title}
+            <a href={publication.url} class="hover:text-accent">{publication.title}</a>
           </h3>
 
           <p class="mt-4 text-sm leading-7 text-muted">
@@ -52,14 +52,12 @@ import { publications } from "../data/publications";
           </p>
 
           <p class="mt-2 text-sm leading-7 text-muted">
-            {publication.summary}
+            <cite class="not-italic">{publication.venue}</cite>
           </p>
 
           <a
             href={publication.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Read publication: ${publication.title} (opens in a new tab)`}
+            aria-label={`Read publication: ${publication.title}`}
             class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline"
           >
             Read publication

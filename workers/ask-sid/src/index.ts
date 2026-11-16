@@ -4,6 +4,35 @@ import portfolio from "./data/portfolio.json";
 import { retrieve, type ChatMessage } from "./knowledge";
 
 const MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8";
+const MAX_BODY_BYTES = 24_000;
+
+class RequestTooLargeError extends Error {}
+
+async function readChatBody(request: Request): Promise<string> {
+  const declaredLength = Number(request.headers.get("Content-Length"));
+  if (declaredLength > MAX_BODY_BYTES) throw new RequestTooLargeError();
+  if (!request.body) return "";
+
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: false });
+  let bytes = 0;
+  let text = "";
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > MAX_BODY_BYTES) {
+        await reader.cancel();
+        throw new RequestTooLargeError();
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+    return text + decoder.decode();
+  } finally {
+    reader.releaseLock();
+  }
+}
 
 const ALLOWED_ORIGINS = new Set([
   "http://localhost:4321",
@@ -141,46 +170,20 @@ export default {
     }
 
     if (limitStatus !== null) {
-      const responseHeaders = new Headers({
-        "Content-Type": "application/json",
-        "Cache-Control": "no-store",
-        "Retry-After": "60",
-        "Vary": "Origin",
-      });
-
-      const requestOrigin = request.headers.get("Origin");
-
-      if (
-        requestOrigin === "http://localhost:4321" ||
-        requestOrigin === "http://127.0.0.1:4321"
-      ) {
-        responseHeaders.set("Access-Control-Allow-Origin", requestOrigin);
-      }
-
-      return new Response(
-        JSON.stringify({
-          ok: false,
-          error:
-            limitStatus === 429
-              ? "rate_limited"
-              : "temporarily_unavailable",
-        }),
-        {
-          status: limitStatus,
-          headers: responseHeaders,
-        },
-      );
+      headers.set("Retry-After", "60");
+      return json({
+        ok: false,
+        error: limitStatus === 429 ? "rate_limited" : "temporarily_unavailable",
+      }, limitStatus);
     }
 
     try {
-      const raw = await request.text();
-
-      if (new TextEncoder().encode(raw).byteLength > 24_000) {
-        return json({ ok: false, error: "Request too large." }, 413);
-      }
-
+      const raw = await readChatBody(request);
       chat = parseChat(JSON.parse(raw));
     } catch (error) {
+      if (error instanceof RequestTooLargeError) {
+        return json({ ok: false, error: "Request too large." }, 413);
+      }
       return json({
         ok: false,
         error: error instanceof Error ? error.message : "Invalid request.",

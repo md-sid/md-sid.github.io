@@ -1,216 +1,29 @@
 ---
-import { Image } from "astro:assets";
-import SiteLayout from "../../layouts/SiteLayout.astro";
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
 import { projects } from "../../data/projects";
-import { profile } from "../../data/profile";
 
-const project = projects.find(
-  (item) => item.id === "nextivity-embedded-audio",
-);
-
-if (!project) {
-  throw new Error("The Nextivity project is missing from projects.ts.");
-}
-
-const processingStages = [
-  {
-    title: "Audio input",
-    description:
-      "Sound provides the input for acoustic event detection.",
-  },
-  {
-    title: "Feature extraction",
-    description:
-      "On-device processing converts audio into features for the model.",
-  },
-  {
-    title: "Model inference",
-    description:
-      "TensorFlow Lite inference runs on the microcontroller to classify the acoustic event.",
-  },
-];
+const project = projects.find((item) => item.id === "nextivity-embedded-audio");
+if (!project) throw new Error("The Nextivity project is missing from projects.ts.");
+const role = project.details?.find((detail) => detail.label === "Role");
 ---
 
-<SiteLayout
-  title={`Embedded Audio ML at Nextivity | ${profile.name}`}
-  description={project.description}
->
-  <article class="mx-auto max-w-3xl">
-    <a
-      href="/#work"
-      class="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-ink"
-    >
-      <span aria-hidden="true">←</span>
-      Back to selected work
-    </a>
+<ProjectLayout project={project} title="Embedded Audio ML at Nextivity">
+  <section aria-labelledby="role-heading">
+    <h2 id="role-heading">My role</h2>
+    {role && <p>{role.text}</p>}
+  </section>
 
-    <header class="mt-10">
-      <p class="font-mono text-xs uppercase tracking-widest text-accent">
-        {project.category} · {project.year}
-      </p>
-
-      <h1
-        class="mt-5 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl"
-      >
-        {project.title}
-      </h1>
-
-      <p class="mt-6 text-lg leading-8 text-muted">
-        {project.description}
-      </p>
-
-      <ul aria-label="Project topics" class="mt-6 flex flex-wrap gap-2">
-        {
-          project.tags.map((tag) => (
-            <li class="rounded-full border border-line bg-panel px-3 py-1.5 text-xs text-muted">
-              {tag}
-            </li>
-          ))
-        }
-      </ul>
-    </header>
-
-    {
-      project.image && (
-        <figure class="mt-10">
-          <div class="overflow-hidden rounded-3xl border border-line bg-panel">
-            <Image
-              src={project.image.src}
-              alt={project.image.alt}
-              width={1200}
-              widths={[480, 768, 1200]}
-              sizes="(min-width: 816px) 768px, calc(100vw - 48px)"
-              loading="eager"
-              decoding="async"
-              class="h-auto w-full"
-            />
-          </div>
-
-          <figcaption class="mt-3 text-xs leading-6 text-muted">
-            {project.image.credit} Illustrative artwork; not a photograph
-            of Nextivity hardware.
-          </figcaption>
-        </figure>
-      )
-    }
-
-    <section
-      aria-labelledby="contribution-heading"
-      class="mt-12 border-t border-line pt-10"
-    >
-      <h2
-        id="contribution-heading"
-        class="text-2xl font-semibold tracking-tight"
-      >
-        Role and contributions
-      </h2>
-
-      <dl class="mt-6 space-y-4">
-        {
-          project.details?.map((detail) => (
-            <div class="rounded-2xl border border-line bg-panel p-6">
-              <dt class="text-sm font-semibold text-accent">
-                {detail.label}
-              </dt>
-
-              <dd class="mt-3 leading-8 text-muted">
-                {detail.text}
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
-    </section>
-
-    <section
-      aria-labelledby="processing-heading"
-      class="mt-12 border-t border-line pt-10"
-    >
-      <h2
-        id="processing-heading"
-        class="text-2xl font-semibold tracking-tight"
-      >
-        From sound to an on-device prediction
-      </h2>
-
-      <p class="mt-5 leading-8 text-muted">
-        My work connected audio feature extraction with model inference
-        on a Silicon Labs microcontroller for gunshot detection. The
-        following sequence summarizes the processing at a high level.
-      </p>
-
-      <ol class="mt-6 grid gap-4 sm:grid-cols-3">
-        {
-          processingStages.map((stage, index) => (
-            <li class="rounded-2xl border border-line bg-panel p-5">
-              <span
-                aria-hidden="true"
-                class="font-mono text-sm text-accent"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-
-              <h3 class="mt-4 font-semibold text-ink">
-                {stage.title}
-              </h3>
-
-              <p class="mt-3 text-sm leading-7 text-muted">
-                {stage.description}
-              </p>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
-
-    <section
-      aria-labelledby="engineering-heading"
-      class="mt-12 border-t border-line pt-10"
-    >
-      <h2
-        id="engineering-heading"
-        class="text-2xl font-semibold tracking-tight"
-      >
-        Engineering focus
-      </h2>
-
-      <p class="mt-5 leading-8 text-muted">
-        This internship brought together audio processing, embedded
-        software, and machine learning. The implementation focused on
-        running feature extraction and TensorFlow Lite inference on
-        resource-constrained hardware.
-      </p>
-
-      <aside class="mt-6 rounded-2xl border border-accent/30 bg-panel p-6">
-        <h3 class="font-semibold text-ink">
-          Connecting the model to the device
-        </h3>
-
-        <p class="mt-3 leading-8 text-muted">
-          In an embedded application, the feature extraction code and
-          inference runtime must work together within the device’s
-          processing and memory constraints. That integration is a
-          central part of turning an audio model into a working system.
-        </p>
-      </aside>
-    </section>
-
-    <footer
-      class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8"
-    >
-      <a
-        href="/#work"
-        class="text-sm font-medium text-muted hover:text-ink"
-      >
-        ← Back to selected work
-      </a>
-
-      <a
-        href="/contact/"
-        class="text-sm font-semibold text-accent hover:underline"
-      >
-        Get in touch →
-      </a>
-    </footer>
-  </article>
-</SiteLayout>
+  <section aria-labelledby="implementation-heading">
+    <h2 id="implementation-heading">Audio processing on a microcontroller</h2>
+    <p>
+      I implemented on-device audio feature extraction and TensorFlow Lite
+      inference on a Silicon Labs microcontroller for gunshot detection.
+      The work involved connecting the audio processing code to the model’s
+      inference workflow for real-time acoustic event detection.
+    </p>
+    <p>
+      The target was a resource-constrained device, so the work covered the
+      embedded implementation as well as the machine learning components.
+    </p>
+  </section>
+</ProjectLayout>

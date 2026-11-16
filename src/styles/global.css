@@ -44,3 +44,20 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
+
+/* Keep wide text and keyboard focus usable on narrow screens. */
+img { max-width: 100%; }
+h1, h2, h3, p, a { overflow-wrap: break-word; }
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--accent);
+  color: var(--page);
+  font-weight: 600;
+}
+.skip-link:focus { transform: translateY(0); }

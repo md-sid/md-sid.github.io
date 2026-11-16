@@ -34,6 +34,13 @@ const documents = portfolio.entries.map((entry) => ({
   words: new Set(terms(`${entry.title} ${entry.text}`)),
 }));
 
+const frequencies = new Map<string, number>();
+for (const document of documents) {
+  for (const word of document.words) {
+    frequencies.set(word, (frequencies.get(word) ?? 0) + 1);
+  }
+}
+
 function scoreDocument(
   document: (typeof documents)[number],
   query: string[],
@@ -41,7 +48,7 @@ function scoreDocument(
   return query.reduce((score, word) => {
     if (!document.words.has(word)) return score;
 
-    const frequency = documents.filter((item) => item.words.has(word)).length;
+    const frequency = frequencies.get(word) ?? 0;
     const weight = Math.log(1 + documents.length / (1 + frequency));
 
     return score + weight * (document.titleWords.has(word) ? 3 : 1);
@@ -107,15 +114,21 @@ export function retrieve(message: string, history: ChatMessage[]) {
     .find((item) => item.role === "user")?.content ?? "";
 
   const previousTerms = terms(previousQuestion);
+  const isFollowUp = /\b(it|its|that|this|those|these|them|he|his|him)\b/i.test(message);
 
   const ranked = documents
-    .map((document) => ({
-      entry: document.entry,
-      score:
-        scoreDocument(document, currentTerms) +
-        0.35 * scoreDocument(document, previousTerms),
-    }))
-    .filter((item) => item.score > 0)
+    .map((document) => {
+      const currentScore = scoreDocument(document, currentTerms);
+      return {
+        entry: document.entry,
+        currentScore,
+        score: currentScore + (isFollowUp ? 0.35 * scoreDocument(document, previousTerms) : 0),
+      };
+    })
+    // Old conversation context must not create a match for an unrelated question.
+    .filter((item) => item.score > 0 && (
+      item.currentScore > 0 || (isFollowUp && currentTerms.length === 0)
+    ))
     .sort((a, b) => b.score - a.score);
 
   // Avoid filling every slot with passages from the same page.

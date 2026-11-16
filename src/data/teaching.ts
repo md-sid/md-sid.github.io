@@ -18,7 +18,7 @@ export const teaching: TeachingRole[] = [
     department: "Electrical Engineering",
     period: "August 2019 – May 2022",
     description:
-      "Supported electrical engineering instruction and worked with students across a range of class sizes.",
+      "Worked as a course facilitator for undergraduate electrical engineering courses.",
     courseLabel: "Courses supported",
     courses: [
       "Introduction to Electrical Fundamentals",
@@ -28,8 +28,7 @@ export const teaching: TeachingRole[] = [
       "Digital Signal Processing",
     ],
     highlights: [
-      "Helped students understand electrical engineering concepts through instructional support.",
-      "Supported coursework spanning circuits, electronics, and signal processing.",
+      "Provided instructional support in circuits, electronics, and signal processing.",
     ],
   },
   {

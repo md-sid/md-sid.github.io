@@ -35,7 +35,7 @@ const navigation = [
       class="hidden items-center gap-5 text-sm lg:flex"
     >
       {navigation.map((link) => (
-        <a href={link.href} class="text-muted hover:text-ink">
+        <a href={link.href} aria-current={link.href === Astro.url.pathname ? "page" : undefined} class="text-muted hover:text-ink">
           {link.label}
         </a>
       ))}
@@ -55,6 +55,7 @@ const navigation = [
         {navigation.map((link) => (
           <a
             href={link.href}
+            aria-current={link.href === Astro.url.pathname ? "page" : undefined}
             class="block rounded-xl px-4 py-3 text-sm text-ink hover:bg-page"
           >
             {link.label}
@@ -133,7 +134,8 @@ const navigation = [
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && mobileMenu?.open) {
+    if (event.key === "Escape" && !event.defaultPrevented && mobileMenu?.open) {
+      event.preventDefault();
       mobileMenu.open = false;
       mobileMenu.querySelector("summary")?.focus();
     }

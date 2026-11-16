@@ -31,6 +31,7 @@ const isNotFoundPage = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     {
       isNotFoundPage ? (
@@ -73,16 +74,18 @@ const isNotFoundPage = [
   </head>
 
   <body class="min-h-screen bg-page text-ink">
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <Header />
 
     <main
       id="main-content"
+      tabindex="-1"
       class="mx-auto max-w-5xl px-6 py-12 sm:py-16"
     >
       <slot />
     </main>
 
-    <footer class="mx-auto max-w-5xl px-6 pb-8">
+    <footer class="mx-auto max-w-5xl px-6 pb-24 sm:pb-8">
       <div class="border-t border-line pt-6 text-sm text-muted">
         © {new Date().getFullYear()} {profile.name}
       </div>

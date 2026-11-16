@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import ProjectFigure from "./ProjectFigure.astro";
 import type { Project } from "../data/projects";
 
 interface Props {
@@ -7,6 +7,9 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const highlights = (project.details ?? [])
+  .filter((detail) => ["Key finding", "Evaluation", "My contribution", "Master’s thesis"].includes(detail.label))
+  .slice(0, 1);
 ---
 
 <article
@@ -20,62 +23,9 @@ const { project } = Astro.props;
         : "grid gap-8"
     }
   >
-    {
-      project.image && (
-        <figure>
-            <div class="aspect-square overflow-hidden rounded-2xl bg-page">
-                <Image
-                src={project.image.src}
-                alt={project.image.alt}
-                width={960}
-                widths={[480, 960, 1440]}
-                sizes="(min-width: 1024px) 440px, (min-width: 640px) calc(100vw - 112px), calc(100vw - 96px)"
-                format="webp"
-                quality={80}
-                loading="lazy"
-                decoding="async"
-                class:list={[
-                  "h-full w-full object-cover",
-                  { "scale-[1.08]": project.id === "pvy-detection" },
-                ]}
-                />
-            </div>
-
-            <figcaption class="mt-3 text-xs leading-6 text-muted">
-            {
-                project.image.sourceUrl ? (
-                <a
-                    href={project.image.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="hover:text-ink hover:underline"
-                >
-                    {project.image.credit}
-                </a>
-                ) : (
-                <span>{project.image.credit}</span>
-                )
-            }
-
-            {
-                project.image.licenseLabel && project.image.licenseUrl && (
-                <>
-                    {" · "}
-                    <a
-                    href={project.image.licenseUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="hover:text-ink hover:underline"
-                    >
-                    {project.image.licenseLabel}
-                    </a>
-                </>
-                )
-            }
-            </figcaption>
-        </figure>
-      )
-    }
+    {project.image && (
+      <ProjectFigure image={project.image} compact cropFrame={project.id === "pvy-detection"} />
+    )}
 
     <div>
       <div
@@ -113,9 +63,9 @@ const { project } = Astro.props;
       </p>
 
       {
-        project.details && (
+        highlights.length > 0 && (
           <dl class="mt-6 space-y-4">
-            {project.details.map((detail) => (
+            {highlights.map((detail) => (
               <div>
                 <dt class="text-sm font-semibold text-ink">
                   {detail.label}
@@ -159,9 +109,7 @@ const { project } = Astro.props;
           project.links.map((link) => (
             <a
               href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${link.label}: ${project.title} (opens in a new tab)`}
+              aria-label={`${link.label}: ${project.title}`}
               class="inline-flex items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline"
             >
               {link.label}

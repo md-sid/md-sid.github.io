@@ -1,271 +1,38 @@
 ---
-import { Image } from "astro:assets";
-import SiteLayout from "../../layouts/SiteLayout.astro";
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+import ProjectResources from "../../components/ProjectResources.astro";
 import { projects } from "../../data/projects";
-import { profile } from "../../data/profile";
 
-const project = projects.find(
-  (item) => item.id === "soil-ph-estimation",
-);
-
-if (!project) {
-  throw new Error("The soil pH project is missing from projects.ts.");
-}
-
-const overview = [
-  {
-    label: "Data",
-    value: "Sentinel-2",
-    description: "Satellite observations collected over time.",
-  },
-  {
-    label: "Prediction task",
-    value: "Soil pH",
-    description: "Regression for an agricultural soil property.",
-  },
-  {
-    label: "Evaluation",
-    value: "Across fields",
-    description: "Testing generalization beyond training fields.",
-  },
-];
+const project = projects.find((item) => item.id === "soil-ph-estimation");
+if (!project) throw new Error("The soil pH project is missing from projects.ts.");
 ---
 
-<SiteLayout
-  title={`Satellite Soil pH Estimation | ${profile.name}`}
-  description={project.description}
->
-  <article class="mx-auto max-w-3xl">
-    <a
-      href="/#work"
-      class="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-ink"
-    >
-      <span aria-hidden="true">←</span>
-      Back to selected work
-    </a>
+<ProjectLayout project={project} title="Satellite Soil pH Estimation">
+  <section aria-labelledby="approach-heading">
+    <h2 id="approach-heading">Learning from satellite observations over time</h2>
+    <p>
+      I built regression workflows that use multi-temporal Sentinel-2
+      observations to estimate soil pH. The question was whether information
+      collected over time could support predictions beyond the fields used
+      to train a model.
+    </p>
+  </section>
 
-    <header class="mt-10">
-      <p class="font-mono text-xs uppercase tracking-widest text-accent">
-        {project.category} · {project.year}
-      </p>
+  <section aria-labelledby="validation-heading">
+    <h2 id="validation-heading">Testing on other fields</h2>
+    <p>
+      I evaluated the models across agricultural fields, keeping test fields
+      separate from training fields. This checks whether a model transfers
+      to another location, rather than relying on patterns specific to the
+      fields it has already seen.
+    </p>
+    <p>
+      Field averages and variation within a field need separate attention.
+      A prediction can match a field’s average pH while missing where its
+      more acidic and less acidic areas are. That distinction matters when
+      interpreting a soil pH map.
+    </p>
+  </section>
 
-      <h1
-        class="mt-5 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl"
-      >
-        {project.title}
-      </h1>
-
-      <p class="mt-6 text-lg leading-8 text-muted">
-        {project.description}
-      </p>
-
-      <ul aria-label="Project topics" class="mt-6 flex flex-wrap gap-2">
-        {
-          project.tags.map((tag) => (
-            <li class="rounded-full border border-line bg-panel px-3 py-1.5 text-xs text-muted">
-              {tag}
-            </li>
-          ))
-        }
-      </ul>
-    </header>
-
-    {
-      project.image && (
-        <figure class="mt-10">
-          <div class="overflow-hidden rounded-3xl border border-line bg-panel">
-            <Image
-              src={project.image.src}
-              alt={project.image.alt}
-              width={1200}
-              widths={[480, 768, 1200]}
-              sizes="(min-width: 816px) 768px, calc(100vw - 48px)"
-              loading="eager"
-              decoding="async"
-              class="h-auto w-full"
-            />
-          </div>
-
-          <figcaption class="mt-3 text-xs leading-6 text-muted">
-            {project.image.credit} Illustrative artwork; not a measured
-            soil pH map or a model prediction.
-          </figcaption>
-        </figure>
-      )
-    }
-
-    <dl class="mt-8 grid gap-4 sm:grid-cols-3">
-      {
-        overview.map((item) => (
-          <div class="rounded-2xl border border-line bg-panel p-5">
-            <dt class="text-xs font-medium uppercase tracking-wider text-muted">
-              {item.label}
-            </dt>
-            <dd class="mt-3 text-xl font-semibold tracking-tight text-ink">
-              {item.value}
-            </dd>
-            <dd class="mt-2 text-sm leading-6 text-muted">
-              {item.description}
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
-
-    <section
-      aria-labelledby="question-heading"
-      class="mt-12 border-t border-line pt-10"
-    >
-      <h2
-        id="question-heading"
-        class="text-2xl font-semibold tracking-tight"
-      >
-        Research question
-      </h2>
-
-      <p class="mt-5 leading-8 text-muted">
-        Can a model use satellite observations collected over time to
-        estimate soil pH in agricultural fields it has not encountered
-        during training?
-      </p>
-
-      <p class="mt-4 leading-8 text-muted">
-        This project connects satellite time series with regression
-        modeling, with particular attention to how predictions transfer
-        between fields.
-      </p>
-    </section>
-
-    <section
-      aria-labelledby="approach-heading"
-      class="mt-12 border-t border-line pt-10"
-    >
-      <h2
-        id="approach-heading"
-        class="text-2xl font-semibold tracking-tight"
-      >
-        Research approach
-      </h2>
-
-      <dl class="mt-6 space-y-5">
-        {
-          project.details?.map((detail) => (
-            <div class="rounded-2xl border border-line bg-panel p-6">
-              <dt class="font-semibold text-ink">{detail.label}</dt>
-              <dd class="mt-3 leading-8 text-muted">{detail.text}</dd>
-            </div>
-          ))
-        }
-      </dl>
-
-      <p class="mt-6 leading-8 text-muted">
-        The two central parts of the work are representing satellite
-        observations over time and evaluating the resulting predictions
-        across agricultural fields.
-      </p>
-    </section>
-
-    <section
-      aria-labelledby="validation-heading"
-      class="mt-12 border-t border-line pt-10"
-    >
-      <h2
-        id="validation-heading"
-        class="text-2xl font-semibold tracking-tight"
-      >
-        Why evaluate across fields?
-      </h2>
-
-      <p class="mt-5 leading-8 text-muted">
-        A model intended for use in another field needs to transfer beyond
-        the conditions represented in its training data. Cross-field
-        evaluation addresses that question by assessing predictions on
-        fields excluded from training.
-      </p>
-
-      <aside class="mt-6 rounded-2xl border border-accent/30 bg-panel p-6">
-        <h3 class="font-semibold text-ink">
-          Reading results at the right scale
-        </h3>
-
-        <p class="mt-3 leading-8 text-muted">
-          Predicting the average pH of a field and capturing variation
-          within that field are different tasks. A good field average
-          alone does not establish that a model can produce a reliable
-          detailed soil pH map.
-        </p>
-      </aside>
-    </section>
-
-    <section
-      aria-labelledby="publication-heading"
-      class="mt-12 border-t border-line pt-10"
-    >
-      <h2
-        id="publication-heading"
-        class="text-2xl font-semibold tracking-tight"
-      >
-        Publication
-      </h2>
-
-      <div class="mt-6 rounded-2xl border border-line bg-panel p-6 sm:p-8">
-        <p class="text-xs font-medium uppercase tracking-wider text-accent">
-          IETC · 2026
-        </p>
-
-        <h3 class="mt-4 text-lg font-semibold leading-7 text-ink">
-          Multi-Temporal Sentinel-2 Based Soil pH Estimation with
-          Cross-Field Validation
-        </h3>
-
-        <p class="mt-4 text-sm leading-7 text-muted">
-          Siddat B. Nesar, Bradley M. Whitaker, and Paul W. Nugent.
-          2026 Intermountain Engineering, Technology and Computing
-          Conference.
-        </p>
-
-        <div class="mt-6 flex flex-wrap gap-3">
-          {
-            project.links.map((link) => (
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${link.label} (opens in a new tab)`}
-                class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-page hover:opacity-90"
-              >
-                {link.label}
-                <span aria-hidden="true">↗</span>
-              </a>
-            ))
-          }
-
-          <a
-            href="/publications/"
-            class="inline-flex items-center rounded-full border border-line px-5 py-3 text-sm font-semibold text-ink hover:border-accent"
-          >
-            All publications
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <footer
-      class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8"
-    >
-      <a
-        href="/#work"
-        class="text-sm font-medium text-muted hover:text-ink"
-      >
-        ← Back to selected work
-      </a>
-
-      <a
-        href="/contact/"
-        class="text-sm font-semibold text-accent hover:underline"
-      >
-        Discuss this research →
-      </a>
-    </footer>
-  </article>
-</SiteLayout>
+  <ProjectResources project={project} publicationIds={["soil-ph-sentinel-2026"]} />
+</ProjectLayout>

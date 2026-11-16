@@ -39,6 +39,18 @@ const storageKey = "asksid-conversation-v1";
 
 let activeRequest: AbortController | null = null;
 let returnFocus: HTMLElement = launcher;
+let restoreFocusOnClose = true;
+
+function closeChat(restoreFocus = true) {
+  if (!dialog.open) return;
+  restoreFocusOnClose = restoreFocus;
+  dialog.close();
+}
+
+function isInsideChat(event: Event) {
+  const path = event.composedPath();
+  return path.includes(dialog) || path.includes(launcher);
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -187,6 +199,7 @@ function setBusy(busy: boolean) {
 
 function openChat(trigger: HTMLElement = launcher) {
   returnFocus = trigger;
+  restoreFocusOnClose = true;
 
   if (!dialog.open) dialog.show();
 
@@ -197,18 +210,30 @@ function openChat(trigger: HTMLElement = launcher) {
     window.matchMedia("(min-width: 640px)").matches &&
     endpoint
   ) {
-    input.focus();
+    input.focus({ preventScroll: true });
   }
 }
 
 launcher.addEventListener("click", () => {
   if (dialog.open) {
-    dialog.close();
+    closeChat();
   } else {
     openChat();
   }
 });
-closeButton.addEventListener("click", () => dialog.close());
+closeButton.addEventListener("click", () => closeChat());
+
+// Dismiss without preventing the outside control's normal click or focus.
+function dismissOutside(event: Event) {
+  if (dialog.open && !isInsideChat(event)) closeChat(false);
+}
+
+document.addEventListener("pointerdown", dismissOutside, { capture: true });
+document.addEventListener("click", dismissOutside);
+
+// Scrolling the conversation (including new answers) must not close it.
+document.addEventListener("scroll", dismissOutside, { capture: true, passive: true });
+document.addEventListener("wheel", dismissOutside, { capture: true, passive: true });
 
 document.addEventListener("keydown", (event) => {
   if (
@@ -221,12 +246,15 @@ document.addEventListener("keydown", (event) => {
   }
 
   event.preventDefault();
-  dialog.close();
+  closeChat();
 });
 
 dialog.addEventListener("close", () => {
+  if (dialog.open) return;
   launcher.setAttribute("aria-expanded", "false");
-  returnFocus.focus();
+  if (restoreFocusOnClose && !dialog.open) {
+    returnFocus.focus({ preventScroll: true });
+  }
 });
 
 // Keep existing navigation links to AskSid working.
@@ -257,7 +285,7 @@ document.addEventListener("click", (event) => {
 suggestions.forEach((button) => {
   button.addEventListener("click", () => {
     input.value = button.dataset.question ?? "";
-    input.focus();
+    input.focus({ preventScroll: true });
   });
 });
 
@@ -283,7 +311,7 @@ clearButton.addEventListener("click", () => {
     ? "Conversation cleared."
     : "Chat is currently unavailable.";
 
-  if (endpoint) input.focus();
+  if (endpoint) input.focus({ preventScroll: true });
 });
 
 input.addEventListener("keydown", (event) => {
@@ -418,9 +446,10 @@ form.addEventListener("submit", async (event) => {
 
       if (
         dialog.open &&
-        window.matchMedia("(min-width: 640px)").matches
+        window.matchMedia("(min-width: 640px)").matches &&
+        form.contains(document.activeElement)
       ) {
-        input.focus();
+        input.focus({ preventScroll: true });
       }
     }
   }

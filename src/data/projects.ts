@@ -45,7 +45,7 @@ export const projects: Project[] = [
     year: 2025,
 
     description:
-      "Investigating early-season Potato Virus Y detection using UAV hyperspectral imagery and machine learning.",
+      "Using UAV hyperspectral imagery to study whether Potato Virus Y can be detected early in the growing season.",
 
     image: {
       src: pvyDrone,
@@ -93,7 +93,7 @@ export const projects: Project[] = [
     category: "Published research",
     year: 2026,
     description:
-      "Investigating satellite-based soil pH estimation and how predictive models generalize across agricultural fields.",
+      "Estimating soil pH from Sentinel-2 observations collected over time, with testing on fields excluded from training.",
     image: {
       src: soilPhImage,
       alt:
@@ -132,7 +132,7 @@ export const projects: Project[] = [
     category: "Published review",
     year: 2025,
     description:
-      "A coauthored review of how large language models support conversational recommendation, end-to-end recommenders, and recommendation encoders.",
+      "A coauthored review of how language models are used to recommend items and help users find what they want.",
     image: {
       src: llmImage,
       alt:
@@ -173,7 +173,7 @@ export const projects: Project[] = [
     category: "Master’s research",
     year: 2021,
     description:
-      "Investigated respiratory rate and tidal volume estimation using thermal and LiDAR sensors during my master’s research at Montana State University.",
+      "My master’s research on estimating breathing rate and tidal volume with thermal and LiDAR sensors.",
     image: {
       src: respirationImage,
       alt:
@@ -220,7 +220,7 @@ export const projects: Project[] = [
     category: "Industry experience · Nextivity",
     year: 2025,
     description:
-      "Developed a real-time acoustic event detection system during my Machine Learning Software Internship at Nextivity.",
+      "Embedded machine learning for real-time acoustic event detection during my internship at Nextivity.",
     image: {
       src: nextivityAudio,
       alt:
@@ -261,7 +261,7 @@ export const projects: Project[] = [
     category: "Industry experience · SensorLogic",
     year: 2021,
     description:
-      "Developed a real-time radar-based posture detection system for eldercare applications at SensorLogic.",
+      "A real-time posture detection system for eldercare applications, combining mmWave radar and machine learning.",
     image: {
       src: sensorlogicRadar,
       alt:

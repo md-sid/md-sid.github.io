@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+import type { Project } from "../data/projects";
+
+interface Props {
+  image: NonNullable<Project["image"]>;
+  compact?: boolean;
+  cropFrame?: boolean;
+}
+
+const { image, compact = false, cropFrame = false } = Astro.props;
+---
+
+<figure class="min-w-0">
+  <div class="aspect-square overflow-hidden rounded-2xl border border-line bg-page">
+    <Image
+      src={image.src}
+      alt={image.alt}
+      width={960}
+      widths={[400, 640, 960]}
+      sizes={compact
+        ? "(min-width: 1024px) 440px, calc(100vw - 96px)"
+        : "(min-width: 1024px) 384px, (min-width: 640px) 448px, calc(100vw - 48px)"}
+      format="webp"
+      quality={80}
+      loading={compact ? "lazy" : "eager"}
+      decoding="async"
+      class:list={["h-full w-full object-cover", { "scale-[1.08]": cropFrame }]}
+    />
+  </div>
+
+  <figcaption class="mt-3 text-xs leading-6 text-muted">
+    {image.sourceUrl ? (
+      <a href={image.sourceUrl} class="hover:text-ink hover:underline">
+        {image.credit}
+      </a>
+    ) : image.credit}
+    {image.licenseLabel && image.licenseUrl && (
+      <>
+        {" · "}
+        <a href={image.licenseUrl} class="hover:text-ink hover:underline">
+          {image.licenseLabel}
+        </a>
+      </>
+    )}
+  </figcaption>
+</figure>

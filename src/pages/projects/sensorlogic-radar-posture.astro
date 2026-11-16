@@ -1,195 +1,25 @@
 ---
-import { Image } from "astro:assets";
-import SiteLayout from "../../layouts/SiteLayout.astro";
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
 import { projects } from "../../data/projects";
-import { profile } from "../../data/profile";
 
-const project = projects.find(
-  (item) => item.id === "sensorlogic-radar-posture",
-);
-
-if (!project) {
-  throw new Error("The SensorLogic project is missing from projects.ts.");
-}
-
-const engineeringAreas = [
-  {
-    title: "Radar sensing",
-    description:
-      "mmWave radar provided the sensing input for the posture detection system.",
-  },
-  {
-    title: "Machine learning",
-    description:
-      "The system combined radar sensing with machine learning for posture recognition.",
-  },
-  {
-    title: "Integration and testing",
-    description:
-      "System assembly and testing connected the sensing and classification components.",
-  },
-];
+const project = projects.find((item) => item.id === "sensorlogic-radar-posture");
+if (!project) throw new Error("The SensorLogic project is missing from projects.ts.");
+const role = project.details?.find((detail) => detail.label === "Role");
 ---
 
-<SiteLayout
-  title={`Radar Posture Recognition at SensorLogic | ${profile.name}`}
-  description={project.description}
->
-  <article class="mx-auto max-w-3xl">
-    <a
-      href="/#work"
-      class="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-ink"
-    >
-      <span aria-hidden="true">←</span>
-      Back to selected work
-    </a>
+<ProjectLayout project={project} title="Radar Posture Recognition at SensorLogic">
+  <section aria-labelledby="role-heading">
+    <h2 id="role-heading">My role</h2>
+    {role && <p>{role.text}</p>}
+  </section>
 
-    <header class="mt-10">
-      <p class="font-mono text-xs uppercase tracking-widest text-accent">
-        {project.category} · {project.year}
-      </p>
-
-      <h1
-        class="mt-5 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl"
-      >
-        {project.title}
-      </h1>
-
-      <p class="mt-6 text-lg leading-8 text-muted">
-        {project.description}
-      </p>
-
-      <ul aria-label="Project topics" class="mt-6 flex flex-wrap gap-2">
-        {
-          project.tags.map((tag) => (
-            <li class="rounded-full border border-line bg-panel px-3 py-1.5 text-xs text-muted">
-              {tag}
-            </li>
-          ))
-        }
-      </ul>
-    </header>
-
-    {
-      project.image && (
-        <figure class="mt-10">
-          <div class="overflow-hidden rounded-3xl border border-line bg-panel">
-            <Image
-              src={project.image.src}
-              alt={project.image.alt}
-              width={1200}
-              widths={[480, 768, 1200]}
-              sizes="(min-width: 816px) 768px, calc(100vw - 48px)"
-              loading="eager"
-              decoding="async"
-              class="h-auto w-full"
-            />
-          </div>
-
-          <figcaption class="mt-3 text-xs leading-6 text-muted">
-            {project.image.credit} Illustrative artwork; not a photograph
-            of SensorLogic hardware or a system output.
-          </figcaption>
-        </figure>
-      )
-    }
-
-    <section
-      aria-labelledby="overview-heading"
-      class="mt-12 border-t border-line pt-10"
-    >
-      <h2
-        id="overview-heading"
-        class="text-2xl font-semibold tracking-tight"
-      >
-        Project overview
-      </h2>
-
-      <p class="mt-5 leading-8 text-muted">
-        At SensorLogic, I worked on a real-time radar-based posture
-        detection system for eldercare applications. The work combined
-        mmWave sensing, machine learning, and system testing.
-      </p>
-
-      <p class="mt-4 leading-8 text-muted">
-        My role involved constructing and assembling the system,
-        bringing the sensing and classification components together
-        into a working implementation.
-      </p>
-    </section>
-
-    <section
-      aria-labelledby="contribution-heading"
-      class="mt-12 border-t border-line pt-10"
-    >
-      <h2
-        id="contribution-heading"
-        class="text-2xl font-semibold tracking-tight"
-      >
-        Role and contributions
-      </h2>
-
-      <dl class="mt-6 space-y-4">
-        {
-          project.details?.map((detail) => (
-            <div class="rounded-2xl border border-line bg-panel p-6">
-              <dt class="text-sm font-semibold text-accent">
-                {detail.label}
-              </dt>
-
-              <dd class="mt-3 leading-8 text-muted">
-                {detail.text}
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
-    </section>
-
-    <section
-      aria-labelledby="engineering-heading"
-      class="mt-12 border-t border-line pt-10"
-    >
-      <h2
-        id="engineering-heading"
-        class="text-2xl font-semibold tracking-tight"
-      >
-        Engineering focus
-      </h2>
-
-      <div class="mt-6 grid gap-4 sm:grid-cols-3">
-        {
-          engineeringAreas.map((area) => (
-            <section class="rounded-2xl border border-line bg-panel p-5">
-              <h3 class="font-semibold leading-6 text-ink">
-                {area.title}
-              </h3>
-
-              <p class="mt-3 text-sm leading-7 text-muted">
-                {area.description}
-              </p>
-            </section>
-          ))
-        }
-      </div>
-    </section>
-
-    <footer
-      class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8"
-    >
-      <a
-        href="/#work"
-        class="text-sm font-medium text-muted hover:text-ink"
-      >
-        ← Back to selected work
-      </a>
-
-      <a
-        href="/contact/"
-        class="text-sm font-semibold text-accent hover:underline"
-      >
-        Get in touch →
-      </a>
-    </footer>
-  </article>
-</SiteLayout>
+  <section aria-labelledby="contribution-heading">
+    <h2 id="contribution-heading">Building and testing the system</h2>
+    <p>
+      I constructed and assembled a posture detection system that combined
+      mmWave radar with machine learning. My work included integrating the
+      sensing and classification components and testing the system for
+      real-time posture recognition in eldercare applications.
+    </p>
+  </section>
+</ProjectLayout>
