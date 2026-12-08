@@ -3,7 +3,7 @@
 import portfolio from "./data/portfolio.json";
 import { retrieve, type ChatMessage } from "./knowledge";
 
-const MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8";
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const MAX_BODY_BYTES = 24_000;
 
 class RequestTooLargeError extends Error {}
@@ -41,6 +41,29 @@ const ALLOWED_ORIGINS = new Set([
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function extractAnswer(result: unknown): string {
+  if (!isRecord(result)) return "";
+
+  if (Array.isArray(result.choices)) {
+    const choice = result.choices[0];
+
+    if (
+      isRecord(choice) &&
+      isRecord(choice.message) &&
+      typeof choice.message.content === "string"
+    ) {
+      return choice.message.content.trim();
+    }
+  }
+
+  // Also accept the older Workers AI response format.
+  if (typeof result.response === "string") {
+    return result.response.trim();
+  }
+
+  return "";
 }
 
 function parseChat(body: unknown): {
@@ -238,31 +261,30 @@ ${context}
     const started = Date.now();
 
     try {
-      const result = await env.AI.run(MODEL, {
+      const result: unknown = await env.AI.run(MODEL, {
         messages: [
           { role: "system", content: systemPrompt },
           ...chat.history,
           { role: "user", content: chat.message },
         ],
-        max_tokens: 350,
+        max_completion_tokens: 350,
         temperature: 0.2,
         stream: false,
+        chat_template_kwargs: {
+          enable_thinking: false,
+        },
       });
 
-      if (
-        typeof result !== "object" ||
-        result === null ||
-        !("response" in result) ||
-        typeof result.response !== "string" ||
-        !result.response.trim()
-      ) {
+      const answer = extractAnswer(result);
+
+      if (!answer) {
         throw new Error("No answer returned.");
       }
 
       return json({
         ok: true,
         mode: "ai",
-        answer: result.response.trim(),
+        answer,
         sources,
         elapsedMs: Date.now() - started,
       });
