@@ -41,11 +41,22 @@ import { experience } from "../data/experience";
               {item.organization}
             </p>
 
-            <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-muted">
-              {item.highlights.map((highlight) => (
-                <li>{highlight}</li>
-              ))}
-            </ul>
+            {item.highlights.length > 0 && (
+              <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-muted">
+                {item.highlights.map((highlight) => (
+                  <li>{highlight}</li>
+                ))}
+              </ul>
+            )}
+
+            {item.teachingUrl && (
+              <a
+                href={item.teachingUrl}
+                class="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-ink hover:text-accent hover:underline"
+              >
+                View courses <span class="ml-2" aria-hidden="true">→</span>
+              </a>
+            )}
           </div>
         </article>
       </li>

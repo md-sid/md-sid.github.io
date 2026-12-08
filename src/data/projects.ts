@@ -45,7 +45,7 @@ export const projects: Project[] = [
     year: 2025,
 
     description:
-      "Using UAV hyperspectral imagery to study whether Potato Virus Y can be detected early in the growing season.",
+      "We used drone imagery to test whether models could flag signs of Potato Virus Y early in the growing season.",
 
     image: {
       src: pvyDrone,
@@ -63,7 +63,7 @@ export const projects: Project[] = [
       },
       {
         label: "Key finding",
-        text: "The CNN achieved 83.1% recall and 23.4% precision for infected pixels on the normalized susceptible-only test set, highlighting a sensitivity–false-positive tradeoff.",
+        text: "On the normalized susceptible-only test set, the CNN reached 83.1% recall and 23.4% precision for infected pixels.",
       },
     ],
 

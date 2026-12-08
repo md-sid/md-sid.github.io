@@ -35,6 +35,7 @@ async function readChatBody(request: Request): Promise<string> {
 }
 
 const ALLOWED_ORIGINS = new Set([
+  "https://md-sid.github.io",
   "http://localhost:4321",
   "http://127.0.0.1:4321",
 ]);

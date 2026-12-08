@@ -67,7 +67,7 @@ npm run build
 npm run preview
 ```
 
-The static output is in `dist/`. Production preview does not enable local AskSid automatically. `PUBLIC_ASKSID_API_URL`, when configured for a build, supplies its endpoint. This is a public URL, not a secret API key.
+The static output is in `dist/`. Production builds hide AskSid until a public endpoint is configured. `PUBLIC_ASKSID_API_URL`, when configured for a build, supplies its endpoint. This is a public URL, not a secret API key.
 
 ```sh
 npm run check:links
@@ -90,6 +90,14 @@ The contact page submits to Web3Forms. Its access key is a public form identifie
 
 ## Hosting
 
-The frontend target is `https://md-sid.github.io`. The Worker configuration disables public `workers.dev` and preview URLs, and its origin allowlist currently accepts local development only. Hosting requires a separate reviewed configuration of the frontend endpoint and backend origins.
+Build the public copy from the project root:
 
-The request limiter is approximate and groups requests by IP address. It reduces bursts but is not a strict global or daily AI budget. Shared networks can share a limit. Free service allowances and limits still apply.
+```sh
+npm run build:release
+```
+
+This builds to `dist/`, checks internal links, removes the AskSid export used during development, and adds `.nojekyll` so GitHub Pages serves Astro’s `_astro/` folder. Preview this exact output with `npm run preview`.
+
+The public site targets `https://md-sid.github.io`. For a compiled-only deployment, put the contents of `dist/` in a separate public `md-sid.github.io` repository, with `index.html` at its root, and select the `main` branch and `/(root)` under GitHub Pages settings. Keep the Astro project and Worker source in the private source repository.
+
+AskSid uses Gemma 4 through Workers AI. Test it locally, then deploy the Worker separately if chat should be publicly available. The allowlist accepts the portfolio origin as well as local development. Only add `PUBLIC_ASKSID_API_URL` (the public HTTPS endpoint ending in `/chat`) to the Astro build after confirming live answers. The request limiter reduces bursts; on the Free plan the service can stop answering if the daily allowance is used.

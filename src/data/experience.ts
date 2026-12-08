@@ -1,9 +1,12 @@
+import { montanaTechAppointment } from "./teaching";
+
 export interface Experience {
   id: string;
   role: string;
   organization: string;
   period: string;
   highlights: string[];
+  teachingUrl?: string;
 }
 
 export const experience: Experience[] = [
@@ -17,6 +20,14 @@ export const experience: Experience[] = [
       "Built satellite-data regression workflows for soil pH estimation and evaluated generalization across agricultural fields.",
       "Applied machine learning and signal processing to gunshot recognition and LiDAR-based respiratory monitoring.",
     ],
+  },
+  {
+    id: montanaTechAppointment.id,
+    role: `${montanaTechAppointment.role} of ${montanaTechAppointment.department}`,
+    organization: montanaTechAppointment.institution,
+    period: montanaTechAppointment.period,
+    highlights: [],
+    teachingUrl: `/teaching/#${montanaTechAppointment.id}`,
   },
   {
     id: "nextivity-internship",

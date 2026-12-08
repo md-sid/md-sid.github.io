@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "build:release": "npm run build && node scripts/prepare-pages-release.mjs && node scripts/check-internal-links.mjs",
     "astro": "astro",
     "sync:asksid": "npm run build && node scripts/sync-asksid-knowledge.mjs",
     "check:links": "npm run build && node scripts/check-internal-links.mjs"

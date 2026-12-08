@@ -1,6 +1,6 @@
 ---
 const endpoint =
-  import.meta.env.PUBLIC_ASKSID_API_URL ??
+  import.meta.env.PUBLIC_ASKSID_API_URL?.trim() ||
   (import.meta.env.DEV ? "http://127.0.0.1:8787/chat" : "");
 ---
 

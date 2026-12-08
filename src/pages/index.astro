@@ -8,65 +8,53 @@ import portrait from "../assets/images/portrait.jpg";
 import Publications from "../components/Publications.astro";
 import Experience from "../components/Experience.astro";
 import Contact from "../components/Contact.astro";
+
+const featuredIds = ["pvy-detection", "soil-ph-estimation", "llm-recommendation-review"];
+const featured = featuredIds.map((id) => {
+  const project = projects.find((item) => item.id === id);
+  if (!project) throw new Error(`Missing featured project: ${id}`);
+  return project;
+});
+const otherProjects = projects.filter((project) => !featuredIds.includes(project.id));
 ---
 
-<SiteLayout>
+<SiteLayout
+  title={`${profile.name} | ${profile.role}`}
+  description="Machine learning research and engineering by Siddat Nesar: hyperspectral crop imaging, satellite soil mapping, language models, and embedded ML."
+>
   <section
     aria-labelledby="hero-heading"
-    class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-center lg:gap-12"
+    class="grid items-start gap-8 sm:grid-cols-[minmax(0,1fr)_12rem] sm:items-center lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-12"
   >
     <div>
-      <p class="mb-6 font-mono text-xs uppercase tracking-widest text-accent">
-        Machine learning · remote sensing · sensor data
-      </p>
-
-      <h1
-        id="hero-heading"
-        class="text-5xl leading-tight font-semibold tracking-tight sm:text-7xl"
-      >
-        {profile.name}
-      </h1>
-
-      <p class="mt-5 max-w-2xl text-xl text-ink sm:text-2xl">
+      <p class="font-mono text-xs font-medium uppercase tracking-widest text-accent">
         {profile.role}
       </p>
-
-      <p class="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
-        I’m a PhD candidate in Electrical Engineering at Montana State
-        University. My research uses machine learning to study crop health
-        and soil properties through hyperspectral imagery and satellite
-        observations.
+      <h1 id="hero-heading" class="mt-4 text-5xl leading-[1.04] font-semibold tracking-tight sm:text-6xl lg:text-7xl">
+        {profile.name}
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-8 text-muted">
+        I build and evaluate ML models for satellite, drone, and sensor data.
+        At Montana State University, my PhD research focuses on detecting crop disease
+        and estimating soil properties from imagery.
       </p>
-
-      <nav
-        aria-label="Professional links"
-        class="mt-9 flex flex-wrap gap-3"
-      >
-        <a
-          href={profile.contactUrl}
-          class="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-page hover:opacity-90"
-        >
-          Get in touch
+      <nav aria-label="Introduction links" class="mt-8 flex flex-wrap gap-3">
+        <a href="#work" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-page hover:opacity-90">
+          View selected work <span aria-hidden="true">↓</span>
         </a>
-
-        <a
-          href={profile.github}
-          class="inline-flex items-center justify-center rounded-full border border-line bg-panel px-6 py-3 text-sm font-semibold text-ink hover:border-accent"
-        >
-          Explore GitHub
+        <a href={profile.contactUrl} class="inline-flex min-h-11 items-center rounded-full border border-line px-5 py-3 text-sm font-semibold text-ink hover:border-accent">
+          Get in touch
         </a>
       </nav>
     </div>
 
-    <div
-      class="aspect-[4/5] w-full max-w-64 overflow-hidden rounded-3xl border border-line bg-panel"
-    >
+    <div class="aspect-[4/5] w-32 overflow-hidden rounded-2xl border border-line bg-panel sm:w-full">
       <Image
         src={portrait}
         alt={`Portrait of ${profile.name}`}
-        width={640}
-        widths={[320, 640]}
-        sizes="256px"
+        width={448}
+        widths={[256, 384, 448]}
+        sizes="(min-width: 1024px) 224px, (min-width: 640px) 192px, 128px"
         format="webp"
         quality={85}
         loading="eager"
@@ -75,36 +63,31 @@ import Contact from "../components/Contact.astro";
     </div>
   </section>
 
-  <section
-    id="work"
-    aria-labelledby="work-heading"
-    class="mt-16 border-t border-line pt-10 sm:mt-24 sm:pt-12"
-  >
-    <p
-      class="font-mono text-xs uppercase tracking-widest text-accent"
-    >
+  <section id="work" aria-labelledby="work-heading" class="mt-16 scroll-mt-6 border-t border-line pt-10 sm:mt-20">
+    <h2 id="work-heading" class="text-3xl font-semibold tracking-tight sm:text-4xl">
       Selected work
-    </p>
-
-    <h2
-      id="work-heading"
-      class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl"
-    >
-      Research and engineering
     </h2>
 
-    <p class="mt-4 max-w-2xl leading-8 text-muted">
-      Selected work in remote sensing, embedded machine learning,
-      and sensor systems across research and industry.
-    </p>
-
-    <div class="mt-8 grid gap-6">
-      {
-        projects.map((project) => (
-          <ProjectCard project={project} />
-        ))
-      }
+    <div class="mt-7 grid gap-5 md:grid-cols-2">
+      {featured.map((project, index) => (
+        <ProjectCard project={project} lead={index === 0} />
+      ))}
     </div>
+
+    <h3 class="mt-10 text-lg font-semibold">More projects</h3>
+    <ul class="mt-3 divide-y divide-line border-y border-line">
+      {otherProjects.map((project) => (
+        <li>
+          <a href={project.pageUrl} class="group grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-4">
+            <span>
+              <span class="block text-xs text-muted">{project.category}</span>
+              <span class="mt-1 block font-medium group-hover:text-accent">{project.title}</span>
+            </span>
+            <span class="text-accent" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <Publications />

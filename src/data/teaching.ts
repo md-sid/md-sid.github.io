@@ -4,13 +4,27 @@ export interface TeachingRole {
   institution: string;
   department: string;
   period: string;
-  description: string;
+  description?: string;
   courseLabel: string;
   courses: string[];
-  highlights: string[];
+  highlights?: string[];
 }
 
+export const montanaTechAppointment: TeachingRole = {
+  id: "montana-tech-visiting-professor",
+  role: "Visiting Professor",
+  institution: "Montana Tech",
+  department: "Electrical Engineering",
+  period: "From January 2027",
+  courseLabel: "Spring 2027 courses",
+  courses: [
+    "Introduction to Electrical Fundamentals",
+    "Microprocessor Hardware and Software Systems",
+  ],
+};
+
 export const teaching: TeachingRole[] = [
+  montanaTechAppointment,
   {
     id: "msu-course-facilitation",
     role: "Course Facilitator",

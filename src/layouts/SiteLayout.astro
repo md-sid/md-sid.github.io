@@ -15,6 +15,8 @@ const {
     "Siddat Nesar's work in machine learning, remote sensing, and sensor systems.",
 } = Astro.props;
 
+const showAskSid = import.meta.env.DEV || Boolean(import.meta.env.PUBLIC_ASKSID_API_URL?.trim());
+
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const isNotFoundPage = [
@@ -85,11 +87,11 @@ const isNotFoundPage = [
       <slot />
     </main>
 
-    <footer class="mx-auto max-w-5xl px-6 pb-24 sm:pb-8">
+    <footer class:list={["mx-auto max-w-5xl px-6", showAskSid ? "pb-24 sm:pb-8" : "pb-8"]}>
       <div class="border-t border-line pt-6 text-sm text-muted">
         © {new Date().getFullYear()} {profile.name}
       </div>
     </footer>
-    <AskSid />
+    {showAskSid && <AskSid />}
   </body>
 </html>
