@@ -11,6 +11,14 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
+    id: montanaTechAppointment.id,
+    role: `${montanaTechAppointment.role} of ${montanaTechAppointment.department}`,
+    organization: montanaTechAppointment.institution,
+    period: montanaTechAppointment.period,
+    highlights: [],
+    teachingUrl: `/teaching/#${montanaTechAppointment.id}`,
+  },
+  {
     id: "msu-research",
     role: "Research Engineer",
     organization: "Montana State University",
@@ -20,14 +28,6 @@ export const experience: Experience[] = [
       "Built satellite-data regression workflows for soil pH estimation and evaluated generalization across agricultural fields.",
       "Applied machine learning and signal processing to gunshot recognition and LiDAR-based respiratory monitoring.",
     ],
-  },
-  {
-    id: montanaTechAppointment.id,
-    role: `${montanaTechAppointment.role} of ${montanaTechAppointment.department}`,
-    organization: montanaTechAppointment.institution,
-    period: montanaTechAppointment.period,
-    highlights: [],
-    teachingUrl: `/teaching/#${montanaTechAppointment.id}`,
   },
   {
     id: "nextivity-internship",

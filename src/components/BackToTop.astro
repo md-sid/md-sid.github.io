@@ -1,0 +1,49 @@
+<a
+  id="back-to-top"
+  href="#page-top"
+  hidden
+  class="fixed z-40 inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-panel px-4 text-sm font-medium text-ink shadow-md hover:border-accent hover:text-accent"
+>
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 19V5m-7 7 7-7 7 7" />
+  </svg>
+  Back to top
+</a>
+
+<script>
+  const backToTop = document.querySelector<HTMLAnchorElement>("#back-to-top");
+
+  if (backToTop) {
+    const updateVisibility = () => {
+      const isFocused = document.activeElement === backToTop;
+      backToTop.hidden = !isFocused && window.scrollY < window.innerHeight;
+    };
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    window.addEventListener("resize", updateVisibility);
+    window.addEventListener("pageshow", updateVisibility);
+    backToTop.addEventListener("blur", () => requestAnimationFrame(updateVisibility));
+    updateVisibility();
+  }
+</script>
+
+<style>
+  #back-to-top {
+    left: max(1rem, env(safe-area-inset-left));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  #back-to-top[hidden] {
+    display: none;
+  }
+</style>
