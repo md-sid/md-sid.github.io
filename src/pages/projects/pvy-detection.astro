@@ -11,14 +11,22 @@ const metrics = [
 ];
 ---
 
-<ProjectLayout project={project} title="PVY Detection">
+<ProjectLayout project={project} title="Potato Virus Y Detection from UAV Hyperspectral Imagery">
+  <section aria-labelledby="role-heading">
+    <h2 id="role-heading">My role</h2>
+    <p>
+      I developed the image processing and machine learning workflow, trained
+      and evaluated the models, and drafted the 2025 journal paper with my coauthors.
+    </p>
+  </section>
+
   <section aria-labelledby="approach-heading">
     <h2 id="approach-heading">Detecting infection from spectral data</h2>
     <p>
-      We used visible–near-infrared hyperspectral imagery collected by a UAV
+      The study used visible and near-infrared hyperspectral imagery collected by a UAV
       to study early-season Potato Virus Y detection. Pixel labels were
-      derived from ELISA infection tests. We compared conventional machine
-      learning classifiers with neural networks.
+      derived from ELISA infection tests. The evaluation compared conventional
+      machine learning classifiers with neural networks.
     </p>
   </section>
 
@@ -44,5 +52,9 @@ const metrics = [
     </p>
   </section>
 
-  <ProjectResources project={project} publicationIds={["pvy-hyperspectral-2025"]} />
+  <ProjectResources project={project} publicationIds={[
+    "pvy-hyperspectral-2025",
+    "pvy-hyperspectral-spie-2024",
+    "pvy-rgb-instance-segmentation-2026",
+  ]} />
 </ProjectLayout>

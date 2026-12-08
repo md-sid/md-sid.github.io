@@ -4,21 +4,30 @@ import Header from "../components/Header.astro";
 import { profile } from "../data/profile";
 import AskSid from "../components/AskSid.astro";
 import BackToTop from "../components/BackToTop.astro";
+import { personStructuredData } from "../data/structuredData";
 
 interface Props {
   title?: string;
   description?: string;
+  structuredData?: Record<string, unknown>[];
 }
 
 const {
   title = `${profile.name} | Machine Learning`,
   description =
     "Siddat Nesar's work in machine learning, remote sensing, and sensor systems.",
+  structuredData = [],
 } = Astro.props;
 
 const showAskSid = import.meta.env.DEV || Boolean(import.meta.env.PUBLIC_ASKSID_API_URL?.trim());
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL("/social-preview.jpg", canonicalURL).href;
+const socialImageAlt = "Siddat Nesar, Machine Learning Engineer & Researcher, with a portrait.";
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [personStructuredData(canonicalURL), ...structuredData],
+}).replaceAll("<", "\\u003c");
 
 const isNotFoundPage = [
   "/404",
@@ -49,10 +58,18 @@ const isNotFoundPage = [
           <meta property="og:description" content={description} />
           <meta property="og:url" content={canonicalURL.href} />
           <meta property="og:locale" content="en_US" />
+          <meta property="og:image" content={socialImage} />
+          <meta property="og:image:type" content="image/jpeg" />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={socialImageAlt} />
 
-          <meta name="twitter:card" content="summary" />
+          <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:title" content={title} />
           <meta name="twitter:description" content={description} />
+          <meta name="twitter:image" content={socialImage} />
+          <meta name="twitter:image:alt" content={socialImageAlt} />
+          <script type="application/ld+json" set:html={jsonLd} is:inline />
         </>
       )
     }

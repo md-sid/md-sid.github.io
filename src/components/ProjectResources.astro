@@ -26,8 +26,8 @@ const extraLinks = project.links.filter((link) => !papers.some((paper) => paper.
         </h3>
         <p class="text-sm">{paper.authors}</p>
         <p class="text-sm"><cite class="not-italic">{paper.venue}</cite> · {paper.year}</p>
-        <a href={paper.url} class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline" aria-label={`Read ${paper.title}`}>
-          Read publication ↗
+        <a href={paper.url} class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline" aria-label={`Read publication: ${paper.title}`}>
+          Read publication <span aria-hidden="true">↗</span>
         </a>
       </li>
     ))}

@@ -30,9 +30,9 @@ export const teaching: TeachingRole[] = [
     role: "Course Facilitator",
     institution: "Montana State University",
     department: "Electrical Engineering",
-    period: "August 2019 – May 2022",
+    period: "August 2019 - May 2022",
     description:
-      "Worked as a course facilitator for undergraduate electrical engineering courses.",
+      "Supported undergraduate instruction across five electrical engineering courses at Montana State University.",
     courseLabel: "Courses supported",
     courses: [
       "Introduction to Electrical Fundamentals",
@@ -42,7 +42,8 @@ export const teaching: TeachingRole[] = [
       "Digital Signal Processing",
     ],
     highlights: [
-      "Provided instructional support in circuits, electronics, and signal processing.",
+      "Supported students working through electrical fundamentals, circuit analysis, and electronics.",
+      "Helped students apply concepts from signals and system analysis and digital signal processing to course problems.",
     ],
   },
   {
@@ -50,7 +51,7 @@ export const teaching: TeachingRole[] = [
     role: "Lecturer",
     institution: "Port City International University",
     department: "Electrical and Electronic Engineering",
-    period: "September 2017 – July 2019",
+    period: "September 2017 - July 2019",
     description:
       "Taught undergraduate engineering courses and supervised senior students completing their thesis work.",
     courseLabel: "Teaching areas",

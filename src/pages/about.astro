@@ -1,23 +1,25 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import ProfileLinks from "../components/ProfileLinks.astro";
 import { profile } from "../data/profile";
+import { Image } from "astro:assets";
+import portrait from "../assets/images/portrait.jpg";
 
-const background = [
+const education = [
   {
-    title: "Research",
-    text: "I use UAV hyperspectral imagery to study crop health and satellite observations to estimate soil properties. My earlier work explored contactless respiration monitoring with thermal and LiDAR sensors.",
+    program: "PhD in Electrical Engineering",
+    institution: "Montana State University",
+    date: "In progress",
   },
   {
-    title: "Language models and recommendation",
-    text: "I coauthored a review of large language models for recommender systems. I contributed to the section on language models and recommendation, and helped edit the manuscript.",
+    program: "M.S. in Electrical Engineering",
+    institution: "Montana State University",
+    date: "2021",
   },
   {
-    title: "Teaching and mentorship",
-    text: "Before my doctoral studies, I taught electrical and electronic engineering at Port City International University in Bangladesh, where I supervised 21 undergraduate thesis students. At MSU, I also worked as a course facilitator in circuits, electronics, and signal processing.",
-  },
-  {
-    title: "Background",
-    text: "I earned my bachelor’s degree in Electronics and Telecommunication Engineering from Chittagong University of Engineering and Technology in 2017, began my doctoral studies at MSU in 2019, and completed my M.S. in Electrical Engineering there in 2021.",
+    program: "B.S. in Electronics and Telecommunication Engineering",
+    institution: "Chittagong University of Engineering and Technology",
+    date: "2017",
   },
 ];
 ---
@@ -34,38 +36,224 @@ const background = [
       ← Back to home
     </a>
 
-    <header class="mt-10">
-      <p
-        class="font-mono text-xs uppercase tracking-widest text-accent"
-      >
-        About
-      </p>
-
-      <h1
-        class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl"
-      >
-        {profile.name}
-      </h1>
-
-      <p class="mt-6 text-xl leading-9 text-ink">
-        {profile.academicIntro}
-      </p>
+    <header class="mt-10 grid items-start gap-6 sm:grid-cols-[minmax(0,1fr)_10rem] sm:items-center sm:gap-8">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-accent">About</p>
+        <h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">{profile.name}</h1>
+        <p class="mt-5 text-lg leading-8 text-ink">
+          I work on problems where the thing we want to measure is hard to see directly.
+          Crop disease and soil chemistry are two examples. What draws me to machine learning
+          is the chance to test what an image can tell us, and where that evidence falls short.
+        </p>
+      </div>
+      <div class="aspect-[4/5] w-28 overflow-hidden rounded-2xl border border-line bg-panel sm:w-full">
+        <Image src={portrait} alt={`Portrait of ${profile.name}`} width={320} widths={[224, 320]} sizes="(min-width: 640px) 160px, 112px" format="webp" quality={82} loading="eager" class="h-full w-full object-cover object-center" />
+      </div>
     </header>
 
-    <div class="mt-12 divide-y divide-line">
-      {
-        background.map((section) => (
-          <section class="py-8 first:pt-0">
-            <h2 class="text-2xl font-semibold tracking-tight">
-              {section.title}
-            </h2>
+    <nav aria-label="Professional profiles" class="mt-6 flex flex-wrap gap-2">
+      <ProfileLinks />
+    </nav>
 
-            <p class="mt-4 leading-8 text-muted">
-              {section.text}
-            </p>
-          </section>
-        ))
-      }
+    <div class="mt-12 divide-y divide-line">
+      <section class="pb-8" aria-labelledby="doctoral-heading">
+        <h2 id="doctoral-heading" class="text-2xl font-semibold tracking-tight">Doctoral research</h2>
+        <p class="mt-4 leading-8 text-muted">
+          I’m a PhD candidate in Electrical Engineering at Montana State University.
+        </p>
+        <dl class="mt-4 space-y-3 leading-7 text-muted">
+          <div><dt class="inline font-semibold text-ink">Dissertation topic:</dt> <dd class="inline">{profile.phd.topic}</dd></div>
+          <div><dt class="inline font-semibold text-ink">Advisor:</dt> <dd class="inline">Dr. {profile.phd.advisor}</dd></div>
+        </dl>
+        <p class="mt-4 leading-8 text-muted">
+          My earlier work used thermal and LiDAR sensors for contactless respiration monitoring. I also coauthored a review of large language models for recommender systems.
+        </p>
+      </section>
+
+      <section class="py-8" aria-labelledby="education-heading">
+        <h2 id="education-heading" class="text-2xl font-semibold tracking-tight">Education</h2>
+        <ol class="mt-5 space-y-5 border-l border-line pl-4">
+          {education.map(({ program, institution, date }) => (
+            <li class="grid gap-1 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-4">
+              <p class="text-sm font-medium text-muted">{date}</p>
+              <div>
+                <p class="font-semibold text-ink">{program}</p>
+                <p class="mt-1 text-sm leading-6 text-muted">{institution}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="py-8" aria-labelledby="teaching-heading">
+        <h2 id="teaching-heading" class="text-2xl font-semibold tracking-tight">Teaching and mentorship</h2>
+        <p class="mt-4 leading-8 text-muted">
+          I like teaching because it gives students a chance to connect an abstract idea to a signal they can measure or a circuit they can build. Before my doctoral studies, I taught at Port City International University in Bangladesh and supervised 21 undergraduate thesis students. From January 2027, I’m teaching electrical engineering at Montana Tech as a visiting professor.
+        </p>
+        <a href="/teaching/" class="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline">See courses and teaching experience →</a>
+      </section>
+
+      <section class="py-8" aria-labelledby="talks-heading">
+        <h2 id="talks-heading" class="text-2xl font-semibold tracking-tight">
+          Conference Abstracts and Presentations
+        </h2>
+
+        <ol class="mt-5 space-y-5 border-l border-line pl-4">
+          {[
+            [
+              "December 2024",
+              "Advancing Soil pH Detection and Prediction: Integrating Open-Source Remote Sensing Data With Landsat-9 and Multi-Temporal Analysis",
+              "S. Felehgari, S. Nesar, and P. Nugent",
+              "American Geophysical Union (AGU) Annual Meeting",
+            ],
+            [
+              "September 2023",
+              "Hyperspectral Remote Sensing Approach for Rapid Detection of Potato Virus Y",
+              "S. Nesar, B. Whitaker, P. Nugent, and N. Zidack",
+              "Optical Technology Center Conference (OpTeC), Montana State University",
+            ],
+            [
+              "July 2023",
+              "Remote Sensing to Aid in Managing Soil Acidification",
+              "S. Nesar, M. Rakkar, P. Nugent, and B. Whitaker",
+              "American Society of Agricultural and Biological Engineers (ASABE) Annual International Meeting",
+            ],
+            [
+              "May 2023",
+              "Soil Certification Using Satellite Images for Sustainable Agriculture",
+              "S. Nesar",
+              "Critical Resource Summit, National Security Innovation Network",
+            ],
+            [
+              "October 2021",
+              "Improved Optical Remote Sensing System to Automate Respiratory Rate and Tidal Volume",
+              "M. S. B. Nesar, K. Trippe, B. Hill, R. Stapley, and B. Whitaker",
+              "Optical Technology Center Conference (OpTeC), Montana State University",
+            ],
+            [
+              "March 2021",
+              "Development of a Sustainable Touchless Respiratory Monitor",
+              "M. S. B. Nesar",
+              "Three Minute Thesis (3MT) finalist, Montana State University",
+            ],
+          ].map(([date, title, authors, venue]) => (
+            <li class="grid gap-1 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
+              <p class="text-sm font-medium text-muted">{date}</p>
+              <div>
+                <p class="font-semibold text-ink">{title}</p>
+                <p class="mt-1 text-sm leading-6 text-muted">{authors}</p>
+                <p class="text-sm leading-6 text-muted">{venue}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="py-8" aria-labelledby="awards-heading">
+        <h2 id="awards-heading" class="text-2xl font-semibold tracking-tight">
+          Selected awards
+        </h2>
+
+        <ul class="mt-5 space-y-4">
+          {[
+            [
+              "William V. Benjamin Scholarship, MSU",
+              "August 2026 - May 2027; August 2024 - May 2025; August 2021 - May 2023",
+            ],
+            [
+              "Gold Paper Award, iETC",
+              "May 2026",
+            ],
+            [
+              "Electrical and Computer Engineering Faculty and Staff Scholarship, MSU",
+              "August 2026 - December 2026",
+            ],
+            [
+              "Graduate Student Engineering Award, MSU",
+              "August 2025 - December 2025",
+            ],
+            [
+              "Norm Asbjornson College of Engineering Scholarship, MSU",
+              "August 2023 - May 2024",
+            ],
+            [
+              "Blake W. Morstad Mem. Scholarship, MSU",
+              "August 2022 - May 2023",
+            ],
+            [
+              "ECE Departmental Scholarship, MSU",
+              "August 2021 - December 2021",
+            ],
+            [
+              "Best Paper Award, ICISET",
+              "October 2018",
+            ],
+          ].map(([title, date]) => (
+            <li>
+              <p class="font-semibold text-ink">{title}</p>
+              <p class="mt-1 text-sm leading-6 text-muted">{date}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="py-8" aria-labelledby="service-heading">
+        <h2 id="service-heading" class="text-2xl font-semibold tracking-tight">
+          Mentoring, Service, and Credentials
+        </h2>
+
+        <ul class="mt-5 space-y-4">
+          {[
+            [
+              "Peer review",
+              "Frontiers in Plant Science, IEEE Sensors Journal, and the i-ETC Conference",
+              "April 2023 - Present",
+            ],
+            [
+              "First-Year Graduate Mentor",
+              "Electrical Engineering, Montana State University",
+              "August 2025 - December 2025",
+            ],
+            [
+              "Graduate Student Ambassador",
+              "Norm Asbjornson College of Engineering, Montana State University",
+              "August 2022 - December 2023",
+            ],
+            [
+              "President",
+              "Bangladeshi Students Association, Montana State University",
+              "July 2023 - August 2024",
+            ],
+            [
+              "STEM competition instructor and judge",
+              "Montana Science Olympiad and FIRST LEGO League",
+              "February 2022 and February 2026",
+            ],
+            [
+              "STEM outreach",
+              "Museum of the Rockies and local Montana schools",
+              "February 2022 - May 2022",
+            ],
+          ].map(([title, organization, date]) => (
+            <li>
+              <p class="font-semibold text-ink">{title}</p>
+              <p class="mt-1 text-sm leading-6 text-muted">{organization}</p>
+              <p class="text-sm leading-6 text-muted">{date}</p>
+            </li>
+          ))}
+        </ul>
+
+        <dl class="mt-6 space-y-3 rounded-2xl border border-line bg-panel p-5 text-sm leading-6">
+          <div>
+            <dt class="font-semibold text-ink">Remote Pilot Certificate</dt>
+            <dd class="text-muted">Part 107, Federal Aviation Administration</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-ink">Professional affiliations</dt>
+            <dd class="text-muted">IEEE, SPIE, and ASABE</dd>
+          </div>
+        </dl>
+      </section>
     </div>
 
     <nav

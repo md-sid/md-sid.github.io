@@ -18,16 +18,21 @@ export const assistantKnowledge: KnowledgeEntry[] = [
     text: [
       `Name: ${profile.name}`,
       `Professional role: ${profile.role}`,
+      `Dissertation topic: ${profile.phd.topic}`,
+      `Doctoral advisor: ${profile.phd.advisor}`,
     ].join("\n"),
     url: "/",
   },
 
   {
     id: "contact",
-    title: "Contact and GitHub",
+    title: "Contact and professional profiles",
     text: [
       `Contact ${profile.name} through the contact form.`,
       "Use the form for research questions, collaboration, and professional opportunities.",
+      `Public email: ${profile.email}`,
+      `LinkedIn: ${profile.linkedin}`,
+      `Google Scholar: ${profile.scholar}`,
       `GitHub profile: ${profile.github}`,
     ].join("\n"),
     url: profile.contactUrl,

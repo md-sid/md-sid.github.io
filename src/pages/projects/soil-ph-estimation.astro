@@ -7,12 +7,20 @@ const project = projects.find((item) => item.id === "soil-ph-estimation");
 if (!project) throw new Error("The soil pH project is missing from projects.ts.");
 ---
 
-<ProjectLayout project={project} title="Satellite Soil pH Estimation">
+<ProjectLayout project={project} title="Soil pH Estimation from Sentinel-2 Satellite Imagery">
+  <section aria-labelledby="role-heading">
+    <h2 id="role-heading">My role</h2>
+    <p>
+      I built the regression workflow, prepared time series of Sentinel-2 observations,
+      and evaluated the models on held-out agricultural fields.
+    </p>
+  </section>
+
   <section aria-labelledby="approach-heading">
     <h2 id="approach-heading">Learning from satellite observations over time</h2>
     <p>
-      I built regression workflows that use multi-temporal Sentinel-2
-      observations to estimate soil pH. The question was whether information
+      The study uses Sentinel-2 observations over time to estimate soil pH.
+      The question was whether information
       collected over time could support predictions beyond the fields used
       to train a model.
     </p>
@@ -21,8 +29,7 @@ if (!project) throw new Error("The soil pH project is missing from projects.ts."
   <section aria-labelledby="validation-heading">
     <h2 id="validation-heading">Testing on other fields</h2>
     <p>
-      I evaluated the models across agricultural fields, keeping test fields
-      separate from training fields. This checks whether a model transfers
+      The evaluation kept test fields separate from training fields. This checks whether a model transfers
       to another location, rather than relying on patterns specific to the
       fields it has already seen.
     </p>

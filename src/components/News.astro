@@ -1,0 +1,32 @@
+---
+const news = [
+  {
+    date: "January 2027",
+    datetime: "2027-01",
+    title: "Visiting professor at Montana Tech",
+    href: "/teaching/#montana-tech-visiting-professor",
+  },
+  {
+    date: "May 2026",
+    datetime: "2026-05",
+    title: "Gold Paper Award for Soil pH paper",
+    href: "/publications/#soil-ph-sentinel-2026",
+  },
+];
+---
+
+<section aria-labelledby="news-heading" class="mt-12 rounded-2xl border border-line bg-panel px-5 py-4 sm:px-6">
+  <div class="grid gap-4 sm:grid-cols-[6rem_minmax(0,1fr)]">
+    <h2 id="news-heading" class="pt-1 font-mono text-xs font-semibold uppercase tracking-widest text-accent">News</h2>
+    <ul class="grid gap-3 md:grid-cols-2 md:gap-5">
+      {news.map((item) => (
+        <li>
+          <time datetime={item.datetime} class="block text-xs font-medium text-muted">{item.date}</time>
+          <a href={item.href} class="mt-1 inline-block text-sm font-semibold text-ink hover:text-accent hover:underline">
+            {item.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -195,7 +195,7 @@ export const projects: Project[] = [
       {
         label: "Related publications",
         text:
-          "Coauthored studies published in 2021–2023 on touchless monitoring, sensor configuration, and posture recognition.",
+          "Coauthored studies published from 2021 to 2023 on touchless monitoring, sensor configuration, and posture recognition.",
       },
     ],
     tags: [

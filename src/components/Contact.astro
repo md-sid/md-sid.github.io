@@ -1,5 +1,6 @@
 ---
 import { profile } from "../data/profile";
+import ProfileLinks from "./ProfileLinks.astro";
 ---
 
 <section
@@ -37,12 +38,7 @@ import { profile } from "../data/profile";
         Open contact form →
       </a>
 
-      <a
-        href={profile.github}
-        class="inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-page px-6 py-3 text-sm font-semibold hover:border-accent"
-      >
-        GitHub
-      </a>
+      <ProfileLinks />
     </nav>
   </div>
 </section>

@@ -2,6 +2,7 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { profile } from "../data/profile";
 import { publications } from "../data/publications";
+import { publicationStructuredData } from "../data/structuredData";
 
 const sortedPublications = [...publications].sort(
   (a, b) => b.year - a.year || a.title.localeCompare(b.title)
@@ -11,13 +12,14 @@ const years = [
   ...new Set(sortedPublications.map((publication) => publication.year)),
 ];
 
-const scholarUrl =
-  "https://scholar.google.com/citations?hl=en&user=1A3oQvAAAAAJ";
+const site = new URL("/", Astro.site);
+const structuredData = sortedPublications.map((publication) => publicationStructuredData(publication, site));
 ---
 
 <SiteLayout
   title={`Publications | ${profile.name}`}
   description="Research publications by Siddat Nesar in machine learning, remote sensing, signal processing, and sensing systems."
+  structuredData={structuredData}
 >
   <div class="mx-auto max-w-3xl">
     <a
@@ -50,7 +52,7 @@ const scholarUrl =
       </p>
 
       <a
-        href={scholarUrl}
+        href={profile.scholar}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="View Siddat Nesar's Google Scholar profile (opens in a new tab)"
@@ -133,10 +135,10 @@ const scholarUrl =
 
                       <a
                         href={publication.url}
-                        class="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline"
-                        aria-label={`Read ${publication.title}`}
+                        class="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline"
+                        aria-label={`Read publication: ${publication.title}`}
                       >
-                        Read publication →
+                        Read publication <span aria-hidden="true">→</span>
                       </a>
                     </article>
                   </li>
