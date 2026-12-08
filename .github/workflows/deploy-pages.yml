@@ -1,0 +1,58 @@
+name: Publish portfolio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/configure-pages@v5
+      - run: npm ci
+      - name: Build portfolio with AskSid
+        env:
+          PUBLIC_ASKSID_API_URL: ${{ vars.PUBLIC_ASKSID_API_URL }}
+        run: |
+          node --input-type=module <<'JS'
+          const value = process.env.PUBLIC_ASKSID_API_URL?.trim() ?? '';
+          const url = URL.canParse(value) ? new URL(value) : null;
+          if (!url || url.protocol !== 'https:' || !url.hostname.endsWith('.workers.dev') ||
+              url.pathname !== '/chat' || url.search || url.hash || url.username || url.password) {
+            throw new Error('Set the PUBLIC_ASKSID_API_URL repository variable to your HTTPS Cloudflare Worker URL ending in /chat.');
+          }
+          JS
+          npm run build:release
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
