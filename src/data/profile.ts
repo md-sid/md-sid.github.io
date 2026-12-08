@@ -2,7 +2,7 @@ export const profile = {
   name: "Siddat Nesar",
   role: "Machine Learning Engineer & Researcher",
   academicIntro:
-    "I’m a PhD candidate in electrical engineering at Montana State University. My appointment as a visiting professor of electrical engineering at Montana Tech begins in January 2027.",
+    "I’m a Visiting Professor at Montana Tech in Electrical Engineering and also a PhD candidate in Electrical Engineering at Montana State University.",
   contactUrl: "/contact/",
   github: "https://github.com/md-sid",
 };

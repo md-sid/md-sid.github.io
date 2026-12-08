@@ -15,8 +15,8 @@ export const montanaTechAppointment: TeachingRole = {
   role: "Visiting Professor",
   institution: "Montana Tech",
   department: "Electrical Engineering",
-  period: "From January 2027",
-  courseLabel: "Spring 2027 courses",
+  period: "January 2027 - Present",
+  courseLabel: "Courses",
   courses: [
     "Introduction to Electrical Fundamentals",
     "Microprocessor Hardware and Software Systems",
