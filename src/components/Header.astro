@@ -13,7 +13,7 @@ const navigation = [
 ---
 
 <header
-  class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-6"
+  class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3 sm:py-4"
 >
   <a
     href="/"
@@ -50,7 +50,7 @@ const navigation = [
 
       <nav
         aria-label="Mobile navigation"
-        class="absolute right-0 top-full z-50 mt-3 w-56 max-w-[calc(100vw-3rem)] rounded-2xl border border-line bg-panel p-2 shadow-xl"
+        class="absolute right-0 top-full z-50 mt-3 max-h-[calc(100dvh-var(--site-header-height,5rem)-1rem)] w-56 max-w-[calc(100vw-3rem)] overflow-y-auto rounded-2xl border border-line bg-panel p-2 shadow-xl"
       >
         {navigation.map((link) => (
           <a
@@ -77,6 +77,16 @@ const navigation = [
 
 <script>
   const root = document.documentElement;
+  const siteHeader = document.querySelector<HTMLElement>("#site-header");
+
+  if (siteHeader) {
+    const syncHeaderHeight = () => {
+      root.style.setProperty("--site-header-height", `${siteHeader.offsetHeight}px`);
+    };
+
+    syncHeaderHeight();
+    new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+  }
 
   const themeButton =
     document.querySelector<HTMLButtonElement>("#theme-toggle");

@@ -147,7 +147,7 @@ function addMessage(
     "whitespace-pre-wrap break-words text-sm leading-6 text-ink";
 
   // Render responses as text, never executable HTML.
-  body.textContent = text;
+  body.textContent = role === "assistant" ? text.replace(/[ \t]*\u2014[ \t]*/g, " – ") : text;
   article.append(label, body);
 
   if (sources.length) {
@@ -436,7 +436,7 @@ form.addEventListener("submit", async (event) => {
     statusLine.textContent =
       error instanceof ChatRateLimitError
         ? "A few too many messages just now. Please wait about a minute, then send your question again."
-        : "Couldn't get an answer. Your question is still here—please try again.";
+        : "Couldn't get an answer. Your question is still here. Please try again.";
   } finally {
     window.clearTimeout(timeout);
 

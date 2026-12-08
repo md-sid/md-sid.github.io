@@ -3,6 +3,7 @@
 /* Default theme */
 :root {
   color-scheme: dark;
+  scroll-padding-top: calc(var(--site-header-height, 5rem) + 0.5rem);
 
   --page: #081216;
   --panel: #102126;
